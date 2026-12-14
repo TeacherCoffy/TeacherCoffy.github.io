@@ -1,0 +1,255 @@
+/* Teacher Coffy · site behaviour */
+(function () {
+  "use strict";
+
+  // ---------- Settings: change these if your details change ----------
+  const CONTACT_EMAIL = "leokoffinews@gmail.com";
+  const WHATSAPP_NUMBER = "2250709411006";
+  const WA_TEXT = {
+    en: "Hello Teacher Coffy! I'm interested in English lessons.",
+    fr: "Bonjour Teacher Coffy ! Je suis intéressé(e) par des cours d'anglais."
+  };
+
+  document.documentElement.classList.add("js");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ---------- French translations ----------
+  const FR = {
+    logo_sub: "Professeur d'anglais",
+    nav_about: "À propos", nav_courses: "Cours", nav_method: "Méthode", nav_pricing: "Tarifs",
+    nav_faq: "FAQ", nav_contact: "Contact", nav_cta: "Cours d'essai",
+
+    hero_eyebrow: "Professeur d'anglais certifié · Cours en ligne",
+    hero_title: "Parlez anglais avec <span class=\"highlight\">assurance</span>, au travail, aux examens et au quotidien.",
+    hero_lead: "Des cours particuliers construits autour de vos objectifs. Des explications claires, une vraie pratique de l'oral et des progrès réguliers et mesurables, du niveau débutant au niveau avancé.",
+    hero_cta: "Réservez votre cours d'essai gratuit",
+    hero_p1: "Cours d'essai gratuit de 30 minutes &amp; test de niveau",
+    hero_p2: "Horaires flexibles, du lundi au samedi",
+    hero_p3: "Cours en anglais, explications en français si besoin",
+    badge_years: "ans d'enseignement",
+    badge_cert: "Professeur certifié",
+
+    t1_title: "4+ ans", t1_text: "d'expérience",
+    t2_title: "Certifié", t2_text: "diplômé TEFL / TESOL",
+    t3_title: "Universitaire", t3_text: "titulaire d'un diplôme",
+    t4_title: "En ligne", t4_text: "apprenez où que vous soyez",
+
+    about_eyebrow: "À propos",
+    about_title: "Un professeur attentif à vos progrès",
+    about_p1: "Bonjour, je suis <strong>Teacher Coffy</strong>. Depuis plus de quatre ans, j'aide des étudiants, des professionnels et des adolescents à améliorer leur anglais et à atteindre leurs objectifs : réussir un examen, s'exprimer avec assurance en réunion ou simplement prendre plaisir à converser en anglais.",
+    about_p2: "Mes cours sont structurés mais détendus. Je commence par comprendre votre niveau et vos objectifs, puis je construis un programme adapté. Chaque cours associe pratique de l'oral, grammaire et vocabulaire clairs, et des conseils que vous pouvez appliquer immédiatement.",
+    about_p3: "Étant moi-même francophone, je comprends les difficultés des apprenants francophones et je peux expliquer les points difficiles en français lorsque c'est utile.",
+    cred_title: "Diplômes &amp; expérience",
+    cred1_t: "Certificat d'enseignement", cred1_d: "Qualification TEFL / TESOL reconnue internationalement",
+    cred2_t: "Diplôme universitaire", cred2_d: "Formation de l'enseignement supérieur",
+    cred3_t: "Plus de 4 ans d'enseignement", cred3_d: "Adultes, professionnels, étudiants et adolescents",
+    cred4_t: "Accompagnement bilingue", cred4_d: "Anglais &amp; français",
+
+    courses_eyebrow: "Cours",
+    courses_title: "Des cours adaptés à vos objectifs",
+    courses_sub: "Tous les cours sont individuels et adaptés à votre niveau, de débutant (A1) à avancé (C1).",
+    c1_t: "Anglais général",
+    c1_d: "Un programme complet : expression orale, compréhension, lecture, écriture, grammaire et vocabulaire.",
+    c1_l: "<li>Progression structurée par niveau</li><li>Grammaire simplifiée</li><li>Devoirs &amp; supports inclus</li>",
+    c2_t: "Conversation &amp; aisance à l'oral",
+    c2_d: "Parlez plus, hésitez moins. Entraînez-vous sur des situations réelles et des sujets qui vous plaisent.",
+    c2_l: "<li>Prononciation &amp; accent</li><li>Anglais du quotidien et des voyages</li><li>Corrections après chaque séance</li>",
+    c3_t: "Anglais professionnel",
+    c3_d: "Communiquez de façon professionnelle avec vos clients, collègues et partenaires.",
+    c3_l: "<li>Réunions, appels &amp; présentations</li><li>E-mails professionnels</li><li>Préparation aux entretiens d'embauche</li>",
+    c4_t: "Préparation aux examens",
+    c4_d: "Un entraînement ciblé et des tests blancs pour obtenir le score dont vous avez besoin.",
+    c4_l: "<li>IELTS, TOEFL, TOEIC</li><li>Examens scolaires &amp; universitaires</li><li>Stratégies d'examen &amp; tests blancs</li>",
+
+    method_eyebrow: "Méthode",
+    method_title: "Commencez en quatre étapes simples",
+    s1_t: "Contactez-moi", s1_d: "Envoyez un message par WhatsApp, téléphone, e-mail ou via le formulaire ci-dessous.",
+    s2_t: "Cours d'essai gratuit", s2_d: "Une séance de 30 minutes pour faire connaissance, évaluer votre niveau et parler de vos objectifs.",
+    s3_t: "Votre programme personnel", s3_d: "Je prépare un programme et un emploi du temps adaptés à vos besoins et à vos disponibilités.",
+    s4_t: "Apprenez &amp; progressez", s4_d: "Des cours réguliers, des devoirs et des retours pour mesurer vos progrès.",
+    why_title: "Pourquoi les élèves choisissent mes cours",
+    w1: "Des cours 100 % adaptés à votre niveau et à vos objectifs",
+    w2: "Des horaires flexibles, compatibles avec le travail ou les études",
+    w3: "Beaucoup de temps de parole à chaque cours",
+    w4: "Des retours réguliers et des bilans de progression",
+
+    pricing_eyebrow: "Tarifs",
+    pricing_title: "Des tarifs simples et transparents",
+    pricing_sub: "Votre premier cours d'essai de 30 minutes est <strong>gratuit</strong>. Sans engagement.",
+    p1_t: "Conversation", p1_u: " / 45 min",
+    p1_l: "<li>Pratique de l'oral &amp; aisance</li><li>Retours sur la prononciation</li><li>Corrections écrites après le cours</li>",
+    p2_t: "Anglais général &amp; professionnel", p2_u: " / 60 min",
+    p2_l: "<li>Programme complet et personnalisé</li><li>Supports &amp; devoirs inclus</li><li>Bilan de progression mensuel</li>",
+    p3_t: "Préparation aux examens", p3_u: " / 60 min",
+    p3_l: "<li>IELTS, TOEFL, TOEIC &amp; examens scolaires</li><li>Tests blancs &amp; correction</li><li>Stratégies d'examen</li>",
+    p_cta: "Réserver un cours",
+    p_popular: "Le plus populaire",
+    pack_t: "Économisez avec un forfait",
+    pack_d: "Réservez <strong>10 cours</strong> et recevez <strong>1 cours offert</strong>.",
+    pack_cta: "Demander un forfait",
+
+    faq_eyebrow: "FAQ",
+    faq_title: "Questions fréquentes",
+    faq_sub: "Vous ne trouvez pas votre réponse ? Écrivez-moi sur WhatsApp.",
+    q1: "Comment se déroulent les cours en ligne ?",
+    a1: "Les cours ont lieu en visioconférence (par exemple Zoom, Google Meet ou WhatsApp). Il vous suffit d'un téléphone ou d'un ordinateur avec une connexion internet. Je partage tous les supports pendant et après le cours.",
+    q2: "Que se passe-t-il pendant le cours d'essai gratuit ?",
+    a2: "Nous faisons connaissance, j'évalue votre niveau et nous parlons de vos objectifs. Vous repartez avec des conseils clairs et un programme proposé, sans aucune obligation de continuer.",
+    q3: "Je suis totalement débutant. Puis-je suivre des cours ?",
+    a3: "Bien sûr. J'enseigne à tous les niveaux, de débutant à avancé, et je peux expliquer les points difficiles en français si besoin.",
+    q4: "À quelle fréquence dois-je prendre des cours ?",
+    a4: "La plupart des élèves suivent 2 à 3 cours par semaine pour progresser régulièrement. Nous choisirons le rythme adapté à vos objectifs, à votre budget et à votre emploi du temps.",
+    q5: "Comment se fait le paiement ?",
+    a5: "Les modalités de paiement vous sont communiquées après le cours d'essai gratuit. Les cours et les forfaits sont payables à l'avance.",
+    q6: "Puis-je reporter un cours ?",
+    a6: "Oui. Prévenez-moi au moins 24 heures à l'avance et nous trouverons un nouveau créneau.",
+
+    band_t: "Prêt à améliorer votre anglais ?",
+    band_d: "Réservez votre cours d'essai gratuit dès aujourd'hui. Cela ne prend qu'une minute.",
+    band_cta: "Réserver un cours d'essai",
+
+    contact_eyebrow: "Contact",
+    contact_title: "Réservez votre cours d'essai gratuit",
+    contact_sub: "Envoyez-moi un message et je vous réponds sous 24 heures. Le plus rapide est de me contacter sur WhatsApp.",
+    ci_phone: "Téléphone",
+    ci_hours: "Disponibilités",
+    ci_hours_v: "Du lundi au samedi, en ligne",
+    wa_btn: "Discuter sur WhatsApp",
+    f_name: "Nom complet", f_name_ph: "Votre nom",
+    f_email: "E-mail",
+    f_phone: "Téléphone / WhatsApp", f_phone_ph: "Facultatif",
+    f_level: "Votre niveau",
+    lv0: "Je ne sais pas", lv1: "Débutant", lv2: "Intermédiaire", lv3: "Avancé",
+    f_course: "Je suis intéressé(e) par",
+    o0: "Cours d'essai gratuit", o1: "Anglais général", o2: "Conversation &amp; aisance à l'oral",
+    o3: "Anglais professionnel", o4: "Préparation aux examens", o5: "Autre question",
+    f_msg: "Message", f_msg_ph: "Parlez-moi de vos objectifs et de vos disponibilités…",
+    f_error: "Merci d'indiquer votre nom, une adresse e-mail valide et un message.",
+    f_send: "Envoyer le message",
+    f_note: "Votre application e-mail s'ouvrira avec votre message prêt à envoyer.",
+
+    foot_d: "Cours d'anglais en ligne professionnels pour adultes, professionnels, étudiants et adolescents.",
+    foot_links: "Liens rapides",
+    foot_rights: "Tous droits réservés.",
+    to_top: "Haut de page ↑"
+  };
+
+  const META = {
+    en: { title: document.title, desc: document.querySelector('meta[name="description"]').content },
+    fr: {
+      title: "Teacher Coffy · Professeur d'anglais certifié · Cours en ligne",
+      desc: "Professeur d'anglais certifié avec plus de 4 ans d'expérience. Cours particuliers en ligne pour adultes, professionnels, étudiants et adolescents : anglais général, conversation, anglais professionnel et préparation aux examens. Cours d'essai gratuit."
+    }
+  };
+
+  // Remember the English originals so we can switch back
+  const textEls = document.querySelectorAll("[data-i18n]");
+  const phEls = document.querySelectorAll("[data-i18n-ph]");
+  textEls.forEach(el => { el.dataset.en = el.innerHTML; });
+  phEls.forEach(el => { el.dataset.enPh = el.placeholder; });
+
+  let currentLang = "en";
+
+  function setLang(lang) {
+    currentLang = lang;
+    textEls.forEach(el => {
+      const key = el.dataset.i18n;
+      el.innerHTML = lang === "fr" && FR[key] ? FR[key] : el.dataset.en;
+    });
+    phEls.forEach(el => {
+      const key = el.dataset.i18nPh;
+      el.placeholder = lang === "fr" && FR[key] ? FR[key] : el.dataset.enPh;
+    });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    document.querySelector('meta[name="description"]').content = META[lang].desc;
+
+    const waHref = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WA_TEXT[lang]);
+    document.querySelectorAll(".wa-link").forEach(a => { a.href = waHref; });
+
+    document.querySelectorAll(".lang-switch button").forEach(b => {
+      const on = b.dataset.lang === lang;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    try { localStorage.setItem("lang", lang); } catch (e) { /* ignore */ }
+  }
+
+  document.querySelectorAll(".lang-switch button").forEach(b => {
+    b.addEventListener("click", () => setLang(b.dataset.lang));
+  });
+
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) { /* ignore */ }
+  const browserFr = (navigator.language || "").toLowerCase().startsWith("fr");
+  setLang(saved || (browserFr ? "fr" : "en"));
+
+  // ---------- Mobile menu ----------
+  const toggle = document.getElementById("menu-toggle");
+  const links = document.getElementById("nav-links");
+  function closeMenu() { links.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+  toggle.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+
+  // ---------- Header shadow + active section ----------
+  const header = document.getElementById("header");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 10);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const navMap = {};
+  links.querySelectorAll('a[href^="#"]').forEach(a => { navMap[a.getAttribute("href").slice(1)] = a; });
+
+  if ("IntersectionObserver" in window) {
+    const secObs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting && navMap[en.target.id]) {
+          Object.values(navMap).forEach(a => a.classList.remove("active"));
+          navMap[en.target.id].classList.add("active");
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(navMap).forEach(id => { const s = document.getElementById(id); if (s) secObs.observe(s); });
+
+    // Reveal on scroll
+    const revObs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add("visible"); revObs.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll(".reveal").forEach(el => revObs.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+  }
+
+  // ---------- Contact form → opens email app ----------
+  const form = document.getElementById("contact-form");
+  const errorBox = document.getElementById("form-error");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = form.elements;
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim());
+    const checks = [[f.name, f.name.value.trim()], [f.email, emailOk], [f.message, f.message.value.trim()]];
+    let ok = true;
+    checks.forEach(([el, valid]) => { el.classList.toggle("invalid", !valid); if (!valid) ok = false; });
+    errorBox.hidden = ok;
+    if (!ok) return;
+
+    const fr = currentLang === "fr";
+    const subject = (fr ? "Cours d'anglais : " : "English lessons: ") + f.course.value + " (" + f.name.value.trim() + ")";
+    const body = [
+      (fr ? "Nom : " : "Name: ") + f.name.value.trim(),
+      (fr ? "E-mail : " : "Email: ") + f.email.value.trim(),
+      (fr ? "Téléphone : " : "Phone: ") + (f.phone.value.trim() || "-"),
+      (fr ? "Niveau : " : "Level: ") + f.level.value,
+      (fr ? "Intéressé(e) par : " : "Interested in: ") + f.course.value,
+      "",
+      f.message.value.trim()
+    ].join("\n");
+    window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+})();

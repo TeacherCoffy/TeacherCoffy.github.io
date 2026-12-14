@@ -3,181 +3,489 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teacher Coffy · English Lessons</title>
-  <meta name="description" content="Friendly, personalised English lessons online for all levels: conversation, exam preparation, and business English.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231d4ed8'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>TC</text></svg>">
+  <title>Teacher Coffy · Professional English Teacher · Online Lessons</title>
+  <meta name="description" content="Certified English teacher with 4+ years of experience. Personalised online lessons for adults, professionals, students and teens: general English, conversation, business English and exam preparation. Free trial lesson.">
+  <meta name="author" content="Teacher Coffy">
+  <link rel="canonical" href="https://teachercoffy.github.io/">
+
+  <!-- Social sharing preview (WhatsApp, Facebook, LinkedIn…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Teacher Coffy · Professional English Teacher">
+  <meta property="og:description" content="Speak English with confidence. Personalised online lessons for all levels. Book your free trial lesson.">
+  <meta property="og:url" content="https://teachercoffy.github.io/">
+  <meta property="og:image" content="https://teachercoffy.github.io/photo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1d4ed8">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d4ed8'/><text x='50' y='67' font-size='48' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>TC</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <!-- Helps Google understand who you are -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Teacher Coffy",
+    "jobTitle": "English Teacher",
+    "url": "https://teachercoffy.github.io/",
+    "image": "https://teachercoffy.github.io/photo.jpg",
+    "email": "mailto:leokoffinews@gmail.com",
+    "telephone": "+2250709411006",
+    "knowsLanguage": ["English", "French"]
+  }
+  </script>
 </head>
 <body>
 
-  <header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="header">
     <div class="container nav">
-      <a href="#top" class="logo"><span class="logo-mark">TC</span> Teacher Coffy</a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-      <nav class="nav-links">
-        <a href="#about">About me</a>
-        <a href="#lessons">Lessons &amp; prices</a>
-        <a href="#contact" class="btn btn-small">Book a lesson</a>
+      <a href="#top" class="logo" aria-label="Teacher Coffy, home">
+        <span class="logo-mark">TC</span>
+        <span class="logo-text">Teacher Coffy<small data-i18n="logo_sub">English Teacher</small></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#courses" data-i18n="nav_courses">Courses</a>
+        <a href="#method" data-i18n="nav_method">How it works</a>
+        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
       </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+        <a href="#contact" class="btn btn-small nav-cta" data-i18n="nav_cta">Free trial</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
 
-    <!-- HERO -->
-    <section class="hero">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
       <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow">Online English lessons · All levels</p>
-          <h1>Speak English with <span class="highlight">confidence</span>.</h1>
-          <p class="lead">Friendly, personalised lessons that fit your goals: everyday conversation, exams, travel or work. Learn at your own pace, from anywhere.</p>
+        <div class="hero-text reveal">
+          <p class="eyebrow" data-i18n="hero_eyebrow">Certified English Teacher · Online lessons</p>
+          <h1 data-i18n="hero_title">Speak English with <span class="highlight">confidence</span>, at work, in exams and in life.</h1>
+          <p class="lead" data-i18n="hero_lead">Personalised one-to-one lessons built around your goals. Clear explanations, real conversation practice and steady, measurable progress, from beginner to advanced.</p>
           <div class="hero-actions">
-            <a href="#contact" class="btn">Book a free trial lesson</a>
-            <a href="#lessons" class="btn btn-outline">See prices</a>
+            <a href="#contact" class="btn btn-lg" data-i18n="hero_cta">Book your free trial lesson</a>
+            <a href="https://wa.me/2250709411006?text=Hello%20Teacher%20Coffy!%20I%27m%20interested%20in%20English%20lessons." class="btn btn-lg btn-outline wa-link" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span>WhatsApp</span>
+            </a>
           </div>
+          <ul class="hero-points">
+            <li data-i18n="hero_p1">Free 30-minute trial &amp; level check</li>
+            <li data-i18n="hero_p2">Flexible schedule, Monday – Saturday</li>
+            <li data-i18n="hero_p3">Lessons in English, explanations in French if needed</li>
+          </ul>
         </div>
-        <div class="hero-card" aria-hidden="true">
-          <div class="bubble bubble-1">Hello! 👋</div>
-          <div class="bubble bubble-2">How are you today?</div>
-          <div class="bubble bubble-3">I'm great, thanks! 😊</div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-photo">
+            <img src="photo.jpg" alt="Teacher Coffy, professional English teacher" width="572" height="631">
+          </div>
+          <div class="float-badge badge-1">
+            <strong>4+</strong>
+            <span data-i18n="badge_years">years of teaching</span>
+          </div>
+          <div class="float-badge badge-2">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg>
+            <span data-i18n="badge_cert">Certified teacher</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- ============ TRUST STRIP ============ -->
+    <section class="trust" aria-label="Highlights">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>
+          <div><strong data-i18n="t1_title">4+ years</strong><span data-i18n="t1_text">teaching experience</span></div>
+        </div>
+        <div class="trust-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg>
+          <div><strong data-i18n="t2_title">Certified</strong><span data-i18n="t2_text">TEFL / TESOL qualified</span></div>
+        </div>
+        <div class="trust-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cap"/></svg>
+          <div><strong data-i18n="t3_title">University</strong><span data-i18n="t3_text">degree holder</span></div>
+        </div>
+        <div class="trust-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>
+          <div><strong data-i18n="t4_title">Online</strong><span data-i18n="t4_text">learn from anywhere</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
     <section id="about" class="section">
       <div class="container about">
-        <div class="about-photo">
-          <img src="photo.jpg" alt="Teacher Coffy, English tutor">
+        <div class="about-text reveal">
+          <p class="eyebrow" data-i18n="about_eyebrow">About me</p>
+          <h2 data-i18n="about_title">A teacher who cares about your progress</h2>
+          <p data-i18n="about_p1">Hello, I'm <strong>Teacher Coffy</strong>. For more than four years I have helped students, professionals and teenagers improve their English and reach their goals, whether that means passing an exam, speaking confidently in meetings or simply enjoying conversations in English.</p>
+          <p data-i18n="about_p2">My lessons are structured but relaxed. I start by understanding your level and your objectives, then build a plan that fits you. Every lesson combines speaking practice, clear grammar and vocabulary, and feedback you can use straight away.</p>
+          <p data-i18n="about_p3">As a French speaker as well, I understand the difficulties French-speaking learners face, and I can explain difficult points in French when it helps.</p>
         </div>
-        <div>
-          <h2>About me</h2>
-          <p>Hi, I'm <strong>Teacher Coffy</strong>! I help students of all ages and levels improve their English in a relaxed, supportive way.</p>
-          <p>Every student is different, so every lesson is planned around you: your level, your interests and your goals. We'll practise real conversations, build your vocabulary and fix the mistakes that hold you back.</p>
-          <ul class="checks">
-            <li>Patient, friendly and encouraging</li>
-            <li>Lessons for kids, teens and adults</li>
-            <li>Flexible times, online via video call</li>
-            <li>Materials and homework included</li>
+
+        <div class="about-card reveal">
+          <h3 data-i18n="cred_title">Qualifications &amp; experience</h3>
+          <ul class="cred-list">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg>
+              <div><strong data-i18n="cred1_t">Teaching certificate</strong><span data-i18n="cred1_d">Internationally recognised TEFL / TESOL qualification</span></div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cap"/></svg>
+              <div><strong data-i18n="cred2_t">University degree</strong><span data-i18n="cred2_d">Higher education background</span></div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>
+              <div><strong data-i18n="cred3_t">4+ years of teaching</strong><span data-i18n="cred3_d">Adults, professionals, students and teenagers</span></div>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg>
+              <div><strong data-i18n="cred4_t">Bilingual support</strong><span data-i18n="cred4_d">English &amp; French</span></div>
+            </li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- LESSONS -->
-    <section id="lessons" class="section section-tinted">
+    <!-- ============ COURSES ============ -->
+    <section id="courses" class="section section-tinted">
       <div class="container">
-        <h2 class="center">Lessons &amp; prices</h2>
-        <p class="center sub">Choose the lesson that suits you. Your first 30-minute trial lesson is <strong>free</strong>.</p>
-
-        <div class="cards">
-          <article class="card">
-            <div class="card-icon">💬</div>
-            <h3>Conversation</h3>
-            <p>Build fluency and confidence by speaking about topics you enjoy.</p>
-            <p class="price">$20<span> / 45 min</span></p>
-          </article>
-
-          <article class="card card-featured">
-            <div class="tag">Most popular</div>
-            <div class="card-icon">📘</div>
-            <h3>General English</h3>
-            <p>Grammar, vocabulary, listening and speaking: a complete lesson for every level.</p>
-            <p class="price">$25<span> / 60 min</span></p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">🎓</div>
-            <h3>Exam preparation</h3>
-            <p>Focused practice for IELTS, TOEFL, Cambridge and school exams.</p>
-            <p class="price">$30<span> / 60 min</span></p>
-          </article>
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="courses_eyebrow">Courses</p>
+          <h2 data-i18n="courses_title">Lessons designed for your goals</h2>
+          <p data-i18n="courses_sub">Every course is one-to-one and adapted to your level, from complete beginner (A1) to advanced (C1).</p>
         </div>
 
-        <div class="package">
-          <div>
-            <h3>Save with a package</h3>
-            <p>Book <strong>10 lessons</strong> and get <strong>1 lesson free</strong>.</p>
-          </div>
-          <a href="#contact" class="btn">Ask about packages</a>
+        <div class="course-grid">
+          <article class="course reveal">
+            <div class="course-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></div>
+            <h3 data-i18n="c1_t">General English</h3>
+            <p data-i18n="c1_d">A complete programme covering speaking, listening, reading, writing, grammar and vocabulary.</p>
+            <ul data-i18n="c1_l"><li>Structured progression by level</li><li>Grammar made simple</li><li>Homework &amp; materials included</li></ul>
+          </article>
+
+          <article class="course reveal">
+            <div class="course-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></div>
+            <h3 data-i18n="c2_t">Conversation &amp; Fluency</h3>
+            <p data-i18n="c2_d">Speak more, hesitate less. Practise real-life situations and topics you enjoy.</p>
+            <ul data-i18n="c2_l"><li>Pronunciation &amp; accent work</li><li>Everyday and travel English</li><li>Corrections after every session</li></ul>
+          </article>
+
+          <article class="course reveal">
+            <div class="course-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-briefcase"/></svg></div>
+            <h3 data-i18n="c3_t">Business English</h3>
+            <p data-i18n="c3_d">Communicate professionally with clients, colleagues and partners.</p>
+            <ul data-i18n="c3_l"><li>Meetings, calls &amp; presentations</li><li>Professional emails</li><li>Job interview preparation</li></ul>
+          </article>
+
+          <article class="course reveal">
+            <div class="course-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cap"/></svg></div>
+            <h3 data-i18n="c4_t">Exam Preparation</h3>
+            <p data-i18n="c4_d">Targeted training and practice tests to reach the score you need.</p>
+            <ul data-i18n="c4_l"><li>IELTS, TOEFL, TOEIC</li><li>School &amp; university exams</li><li>Exam strategies &amp; mock tests</li></ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="method" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="method_eyebrow">How it works</p>
+          <h2 data-i18n="method_title">Start learning in four simple steps</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">1</span>
+            <h3 data-i18n="s1_t">Get in touch</h3>
+            <p data-i18n="s1_d">Send a message by WhatsApp, phone, email or the form below.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">2</span>
+            <h3 data-i18n="s2_t">Free trial lesson</h3>
+            <p data-i18n="s2_d">A 30-minute session to meet, check your level and discuss your goals.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">3</span>
+            <h3 data-i18n="s3_t">Your personal plan</h3>
+            <p data-i18n="s3_d">I prepare a learning plan and a schedule that fit your needs and your time.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">4</span>
+            <h3 data-i18n="s4_t">Learn &amp; progress</h3>
+            <p data-i18n="s4_d">Regular lessons, homework and feedback so you can see your progress.</p>
+          </li>
+        </ol>
+
+        <div class="why reveal">
+          <h3 data-i18n="why_title">Why students choose my lessons</h3>
+          <div class="why-grid">
+            <div class="why-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg><p data-i18n="w1">Lessons 100% adapted to your level and goals</p></div>
+            <div class="why-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg><p data-i18n="w2">Flexible times that fit around work or studies</p></div>
+            <div class="why-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg><p data-i18n="w3">Lots of speaking time in every lesson</p></div>
+            <div class="why-item"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg><p data-i18n="w4">Regular feedback and progress reviews</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section id="pricing" class="section section-tinted">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="pricing_eyebrow">Pricing</p>
+          <h2 data-i18n="pricing_title">Simple, transparent prices</h2>
+          <p data-i18n="pricing_sub">Your first 30-minute trial lesson is <strong>free</strong>. No commitment.</p>
+        </div>
+
+        <div class="price-grid">
+          <article class="price-card reveal">
+            <h3 data-i18n="p1_t">Conversation</h3>
+            <p class="price">$20<span data-i18n="p1_u"> / 45 min</span></p>
+            <ul data-i18n="p1_l"><li>Speaking &amp; fluency practice</li><li>Pronunciation feedback</li><li>Written corrections after class</li></ul>
+            <a href="#contact" class="btn btn-outline btn-full" data-i18n="p_cta">Book a lesson</a>
+          </article>
+
+          <article class="price-card featured reveal">
+            <span class="tag" data-i18n="p_popular">Most popular</span>
+            <h3 data-i18n="p2_t">General &amp; Business English</h3>
+            <p class="price">$25<span data-i18n="p2_u"> / 60 min</span></p>
+            <ul data-i18n="p2_l"><li>Full personalised programme</li><li>Materials &amp; homework included</li><li>Monthly progress review</li></ul>
+            <a href="#contact" class="btn btn-full" data-i18n="p_cta">Book a lesson</a>
+          </article>
+
+          <article class="price-card reveal">
+            <h3 data-i18n="p3_t">Exam Preparation</h3>
+            <p class="price">$30<span data-i18n="p3_u"> / 60 min</span></p>
+            <ul data-i18n="p3_l"><li>IELTS, TOEFL, TOEIC &amp; school exams</li><li>Practice tests &amp; marking</li><li>Exam strategies</li></ul>
+            <a href="#contact" class="btn btn-outline btn-full" data-i18n="p_cta">Book a lesson</a>
+          </article>
+        </div>
+
+        <div class="package reveal">
+          <div>
+            <h3 data-i18n="pack_t">Save with a package</h3>
+            <p data-i18n="pack_d">Book <strong>10 lessons</strong> and get <strong>1 lesson free</strong>.</p>
+          </div>
+          <a href="#contact" class="btn btn-white" data-i18n="pack_cta">Ask about packages</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div class="section-head left reveal">
+          <p class="eyebrow" data-i18n="faq_eyebrow">FAQ</p>
+          <h2 data-i18n="faq_title">Frequently asked questions</h2>
+          <p data-i18n="faq_sub">Can't find your answer? Send me a message on WhatsApp.</p>
+        </div>
+
+        <div class="faq reveal">
+          <details>
+            <summary data-i18n="q1">How do online lessons work?</summary>
+            <p data-i18n="a1">Lessons take place by video call (for example Zoom, Google Meet or WhatsApp). You only need a phone or computer with an internet connection. I share all materials during and after the lesson.</p>
+          </details>
+          <details>
+            <summary data-i18n="q2">What happens in the free trial lesson?</summary>
+            <p data-i18n="a2">We get to know each other, I assess your current level and we talk about your goals. You leave with clear advice and a suggested plan, with no obligation to continue.</p>
+          </details>
+          <details>
+            <summary data-i18n="q3">I'm a complete beginner. Can I still take lessons?</summary>
+            <p data-i18n="a3">Absolutely. I teach all levels, from beginner to advanced, and I can explain difficult points in French when it helps.</p>
+          </details>
+          <details>
+            <summary data-i18n="q4">How often should I take lessons?</summary>
+            <p data-i18n="a4">Most students take 2 to 3 lessons a week for steady progress. We'll choose the rhythm that suits your goals, budget and schedule.</p>
+          </details>
+          <details>
+            <summary data-i18n="q5">How do I pay?</summary>
+            <p data-i18n="a5">Payment details are shared after your free trial lesson. Lessons and packages are paid in advance.</p>
+          </details>
+          <details>
+            <summary data-i18n="q6">Can I reschedule a lesson?</summary>
+            <p data-i18n="a6">Yes. Just let me know at least 24 hours in advance and we'll find a new time.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA BAND ============ -->
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <div>
+          <h2 data-i18n="band_t">Ready to improve your English?</h2>
+          <p data-i18n="band_d">Book your free trial lesson today. It only takes a minute.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="#contact" class="btn btn-white btn-lg" data-i18n="band_cta">Book a free trial</a>
+          <a href="https://wa.me/2250709411006?text=Hello%20Teacher%20Coffy!%20I%27m%20interested%20in%20English%20lessons." class="btn btn-whatsapp btn-lg wa-link" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
     <section id="contact" class="section">
       <div class="container contact">
-        <div>
-          <h2>Contact me</h2>
-          <p>Want to book a free trial lesson or ask a question? Send me a message and I'll reply within 24 hours.</p>
+        <div class="contact-info reveal">
+          <p class="eyebrow" data-i18n="contact_eyebrow">Contact</p>
+          <h2 data-i18n="contact_title">Book your free trial lesson</h2>
+          <p data-i18n="contact_sub">Send me a message and I'll reply within 24 hours. The fastest way to reach me is WhatsApp.</p>
+
           <ul class="contact-list">
-            <li>📧 <a href="mailto:leokoffinews@gmail.com" class="email-link">leokoffinews@gmail.com</a></li>
-            <li>📞 <a href="tel:+2250709411006">+225 07 09 41 10 06</a></li>
-            <li>🕒 Monday – Saturday</li>
-            <li>💻 Lessons online via video call</li>
+            <li>
+              <span class="ci"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+              <div><small>WhatsApp</small><a class="wa-link" href="https://wa.me/2250709411006?text=Hello%20Teacher%20Coffy!%20I%27m%20interested%20in%20English%20lessons." target="_blank" rel="noopener">+225 07 09 41 10 06</a></div>
+            </li>
+            <li>
+              <span class="ci"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></span>
+              <div><small data-i18n="ci_phone">Phone</small><a href="tel:+2250709411006">+225 07 09 41 10 06</a></div>
+            </li>
+            <li>
+              <span class="ci"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <div><small>Email</small><a href="mailto:leokoffinews@gmail.com">leokoffinews@gmail.com</a></div>
+            </li>
+            <li>
+              <span class="ci"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+              <div><small data-i18n="ci_hours">Availability</small><span data-i18n="ci_hours_v">Monday – Saturday, online</span></div>
+            </li>
           </ul>
-          <a class="btn btn-whatsapp" href="https://wa.me/2250709411006?text=Hello%20Teacher%20Coffy!%20I%27m%20interested%20in%20English%20lessons." target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>
-            Chat on WhatsApp
+
+          <a class="btn btn-whatsapp wa-link" href="https://wa.me/2250709411006?text=Hello%20Teacher%20Coffy!%20I%27m%20interested%20in%20English%20lessons." target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <span data-i18n="wa_btn">Chat on WhatsApp</span>
           </a>
         </div>
 
-        <form class="contact-form" id="contact-form">
-          <label>Your name
-            <input type="text" name="name" required placeholder="Your name">
-          </label>
-          <label>Your email
-            <input type="email" name="email" required placeholder="you@example.com">
-          </label>
-          <label>Lesson type
-            <select name="lesson">
-              <option>Free trial lesson</option>
-              <option>Conversation</option>
-              <option>General English</option>
-              <option>Exam preparation</option>
-              <option>Other question</option>
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-row">
+            <label><span data-i18n="f_name">Full name</span>
+              <input type="text" name="name" required autocomplete="name" data-i18n-ph="f_name_ph" placeholder="Your name">
+            </label>
+            <label><span data-i18n="f_email">Email</span>
+              <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+            </label>
+          </div>
+          <div class="form-row">
+            <label><span data-i18n="f_phone">Phone / WhatsApp</span>
+              <input type="tel" name="phone" autocomplete="tel" data-i18n-ph="f_phone_ph" placeholder="Optional">
+            </label>
+            <label><span data-i18n="f_level">Your level</span>
+              <select name="level">
+                <option data-i18n="lv0">Not sure</option>
+                <option data-i18n="lv1">Beginner</option>
+                <option data-i18n="lv2">Intermediate</option>
+                <option data-i18n="lv3">Advanced</option>
+              </select>
+            </label>
+          </div>
+          <label><span data-i18n="f_course">I'm interested in</span>
+            <select name="course">
+              <option data-i18n="o0">Free trial lesson</option>
+              <option data-i18n="o1">General English</option>
+              <option data-i18n="o2">Conversation &amp; Fluency</option>
+              <option data-i18n="o3">Business English</option>
+              <option data-i18n="o4">Exam Preparation</option>
+              <option data-i18n="o5">Other question</option>
             </select>
           </label>
-          <label>Message
-            <textarea name="message" rows="5" required placeholder="Tell me about your level and goals…"></textarea>
+          <label><span data-i18n="f_msg">Message</span>
+            <textarea name="message" rows="5" required data-i18n-ph="f_msg_ph" placeholder="Tell me about your goals and when you are available…"></textarea>
           </label>
-          <button type="submit" class="btn btn-full">Send message</button>
-          <p class="form-note">This opens your email app with your message ready to send.</p>
+          <p class="form-error" id="form-error" role="alert" hidden data-i18n="f_error">Please fill in your name, a valid email and a message.</p>
+          <button type="submit" class="btn btn-full btn-lg" data-i18n="f_send">Send message</button>
+          <p class="form-note" data-i18n="f_note">This opens your email app with your message ready to send.</p>
         </form>
       </div>
     </section>
 
   </main>
 
+  <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
-    <div class="container">
-      <p>© <span id="year"></span> Teacher Coffy · English Lessons</p>
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="logo logo-light">
+          <span class="logo-mark">TC</span>
+          <span class="logo-text">Teacher Coffy<small data-i18n="logo_sub">English Teacher</small></span>
+        </a>
+        <p data-i18n="foot_d">Professional online English lessons for adults, professionals, students and teens.</p>
+      </div>
+      <div>
+        <h4 data-i18n="foot_links">Quick links</h4>
+        <ul>
+          <li><a href="#about" data-i18n="nav_about">About</a></li>
+          <li><a href="#courses" data-i18n="nav_courses">Courses</a></li>
+          <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav_contact">Contact</h4>
+        <ul>
+          <li><a class="wa-link" href="https://wa.me/2250709411006?text=Hello%20Teacher%20Coffy!%20I%27m%20interested%20in%20English%20lessons." target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="tel:+2250709411006">+225 07 09 41 10 06</a></li>
+          <li><a href="mailto:leokoffinews@gmail.com">leokoffinews@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Teacher Coffy · <span data-i18n="foot_rights">All rights reserved.</span></p>
+      <a href="#top" class="to-top" data-i18n="to_top">Back to top ↑</a>
     </div>
   </footer>
 
-  <script>
-    // Change this to your real email address:
-    const CONTACT_EMAIL = "leokoffinews@gmail.com";
+  <!-- Floating WhatsApp button -->
+  <a class="wa-float wa-link" href="https://wa.me/2250709411006?text=Hello%20Teacher%20Coffy!%20I%27m%20interested%20in%20English%20lessons." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </a>
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+  <!-- ============ ICONS ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></g></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></g></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></g></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5a2.5 2.5 0 0 0 2.5-2.5"/><path d="M8 7h8M8 11h6"/></g></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></g></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></g></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></g></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16l4-5 4 3 5-7"/></g></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></g></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></g></symbol>
+    </defs>
+  </svg>
 
-    // Mobile menu
-    const toggle = document.querySelector(".menu-toggle");
-    const links = document.querySelector(".nav-links");
-    toggle.addEventListener("click", () => {
-      const open = links.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open);
-    });
-    links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
-
-    // Contact form: opens the visitor's email app with the message filled in
-    document.getElementById("contact-form").addEventListener("submit", e => {
-      e.preventDefault();
-      const f = e.target;
-      const subject = `English lessons: ${f.lesson.value} (${f.name.value})`;
-      const body = `Name: ${f.name.value}\nEmail: ${f.email.value}\nLesson: ${f.lesson.value}\n\n${f.message.value}`;
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

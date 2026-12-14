@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Coffy · English Lessons</title>
+  <meta name="description" content="Friendly, personalised English lessons online for all levels: conversation, exam preparation, and business English.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231d4ed8'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>TC</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="logo"><span class="logo-mark">TC</span> Teacher Coffy</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav-links">
+        <a href="#about">About me</a>
+        <a href="#lessons">Lessons &amp; prices</a>
+        <a href="#contact" class="btn btn-small">Book a lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Online English lessons · All levels</p>
+          <h1>Speak English with <span class="highlight">confidence</span>.</h1>
+          <p class="lead">Friendly, personalised lessons that fit your goals: everyday conversation, exams, travel or work. Learn at your own pace, from anywhere.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn">Book a free trial lesson</a>
+            <a href="#lessons" class="btn btn-outline">See prices</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="bubble bubble-1">Hello! 👋</div>
+          <div class="bubble bubble-2">How are you today?</div>
+          <div class="bubble bubble-3">I'm great, thanks! 😊</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container about">
+        <div class="about-photo">
+          <!-- Replace this placeholder with your photo: <img src="photo.jpg" alt="Teacher Coffy"> -->
+          <div class="photo-placeholder">Your photo<br>here</div>
+        </div>
+        <div>
+          <h2>About me</h2>
+          <p>Hi, I'm <strong>Teacher Coffy</strong>! I help students of all ages and levels improve their English in a relaxed, supportive way.</p>
+          <p>Every student is different, so every lesson is planned around you: your level, your interests and your goals. We'll practise real conversations, build your vocabulary and fix the mistakes that hold you back.</p>
+          <ul class="checks">
+            <li>Patient, friendly and encouraging</li>
+            <li>Lessons for kids, teens and adults</li>
+            <li>Flexible times, online via video call</li>
+            <li>Materials and homework included</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSONS -->
+    <section id="lessons" class="section section-tinted">
+      <div class="container">
+        <h2 class="center">Lessons &amp; prices</h2>
+        <p class="center sub">Choose the lesson that suits you. Your first 30-minute trial lesson is <strong>free</strong>.</p>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">💬</div>
+            <h3>Conversation</h3>
+            <p>Build fluency and confidence by speaking about topics you enjoy.</p>
+            <p class="price">$20<span> / 45 min</span></p>
+          </article>
+
+          <article class="card card-featured">
+            <div class="tag">Most popular</div>
+            <div class="card-icon">📘</div>
+            <h3>General English</h3>
+            <p>Grammar, vocabulary, listening and speaking: a complete lesson for every level.</p>
+            <p class="price">$25<span> / 60 min</span></p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🎓</div>
+            <h3>Exam preparation</h3>
+            <p>Focused practice for IELTS, TOEFL, Cambridge and school exams.</p>
+            <p class="price">$30<span> / 60 min</span></p>
+          </article>
+        </div>
+
+        <div class="package">
+          <div>
+            <h3>Save with a package</h3>
+            <p>Book <strong>10 lessons</strong> and get <strong>1 lesson free</strong>.</p>
+          </div>
+          <a href="#contact" class="btn">Ask about packages</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container contact">
+        <div>
+          <h2>Contact me</h2>
+          <p>Want to book a free trial lesson or ask a question? Send me a message and I'll reply within 24 hours.</p>
+          <ul class="contact-list">
+            <li>📧 <a href="mailto:hello@example.com" class="email-link">hello@example.com</a></li>
+            <li>🕒 Monday – Saturday</li>
+            <li>💻 Lessons online via video call</li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contact-form">
+          <label>Your name
+            <input type="text" name="name" required placeholder="Your name">
+          </label>
+          <label>Your email
+            <input type="email" name="email" required placeholder="you@example.com">
+          </label>
+          <label>Lesson type
+            <select name="lesson">
+              <option>Free trial lesson</option>
+              <option>Conversation</option>
+              <option>General English</option>
+              <option>Exam preparation</option>
+              <option>Other question</option>
+            </select>
+          </label>
+          <label>Message
+            <textarea name="message" rows="5" required placeholder="Tell me about your level and goals…"></textarea>
+          </label>
+          <button type="submit" class="btn btn-full">Send message</button>
+          <p class="form-note">This opens your email app with your message ready to send.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Teacher Coffy · English Lessons</p>
+    </div>
+  </footer>
+
+  <script>
+    // Change this to your real email address:
+    const CONTACT_EMAIL = "hello@example.com";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const toggle = document.querySelector(".menu-toggle");
+    const links = document.querySelector(".nav-links");
+    toggle.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open);
+    });
+    links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
+
+    // Contact form: opens the visitor's email app with the message filled in
+    document.getElementById("contact-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const f = e.target;
+      const subject = `English lessons: ${f.lesson.value} (${f.name.value})`;
+      const body = `Name: ${f.name.value}\nEmail: ${f.email.value}\nLesson: ${f.lesson.value}\n\n${f.message.value}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>

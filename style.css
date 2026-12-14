@@ -205,3 +205,11 @@ h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 20px; }
   color: var(--white);
 }
 .photo-placeholder span { font-size: clamp(4rem, 10vw, 7rem); font-weight: 800; letter-spacing: .02em; }
+
+/* WhatsApp button */
+.btn-whatsapp {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 24px;
+  background: #25d366; border-color: #25d366; color: #ffffff;
+}
+.btn-whatsapp:hover { background: #1da851; border-color: #1da851; }

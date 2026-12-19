@@ -523,3 +523,13 @@ h1 .highlight { z-index: 0; }
 .collection-banner { max-width: 980px; margin: 0 auto 32px; }
 .section-more .btn + .btn { margin-left: 10px; }
 @media (max-width: 600px) { .section-more .btn + .btn { margin: 10px 0 0; } }
+
+/* "American English" badge (home hero) */
+.hero-flag {
+  display: flex; width: fit-content; align-items: center; gap: 9px;
+  margin: 0 0 16px; padding: 6px 14px 6px 8px;
+  background: #fff; border: 1px solid #dbe3f0; border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(15, 35, 80, .08);
+  font-size: .88rem; font-weight: 600; color: #0f2350;
+}
+.flag-us { width: 26px; height: 18px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); flex: none; }

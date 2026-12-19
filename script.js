@@ -91,6 +91,7 @@
     b3_desc: "Un cahier d'exercices pour aider les enfants à reconnaître, lire et pratiquer 100 mots courants de l'anglais (sight words)&nbsp;: tracer, écrire, colorier, trouver et lire.",
     book_amazon: "Acheter sur Amazon",
     book_buy: "Acheter",
+    hero_flag: "Anglais américain",
     col_t: "La collection complète Parlons Anglais",
     col_d: "Les <strong>3 niveaux</strong> en un seul achat, du débutant à l'avancé (A1 à C1).",
     col_cta: "Acheter la collection",

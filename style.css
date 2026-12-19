@@ -517,3 +517,4 @@ h1 .highlight { z-index: 0; }
 .book-body .book-link { flex: 0 !important; margin: 10px 0 0; text-align: center; font-size: .88rem !important; }
 .book-link a { color: var(--blue); font-weight: 600; text-decoration: none; }
 .book-link a:hover { text-decoration: underline; }
+.book-cover.has-img.fit.fit-sw, .book-cover.has-img.fit.fit-sw img { background: linear-gradient(#7fd3ff 0 50%, #6cbe4f 50% 100%); }

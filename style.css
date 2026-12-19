@@ -448,3 +448,10 @@ h1 .highlight { z-index: 0; }
 @media (max-width: 600px) { .book-grid { grid-template-columns: 1fr; max-width: 380px; } }
 .book-body .btn { white-space: normal; text-align: center; padding: 13px 14px; font-size: .92rem; gap: 8px; }
 .book-body .btn .icon { width: 20px; height: 20px; }
+
+/* Six books: 3 per row on large screens */
+.book-grid { grid-template-columns: repeat(3, 1fr); gap: 26px; max-width: 980px; margin-inline: auto; }
+@media (max-width: 1080px) { .book-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
+@media (max-width: 600px) { .book-grid { grid-template-columns: 1fr; max-width: 380px; } }
+.book-cover.has-img.fit img { object-fit: contain; background: #fff; }
+.book-body .btn + .btn { margin-top: 10px; }

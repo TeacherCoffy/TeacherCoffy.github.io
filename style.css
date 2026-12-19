@@ -442,3 +442,9 @@ h1 .highlight { z-index: 0; }
 .book-cover.has-img::after { display: none; }
 .book-cover.has-img::before { z-index: 1; width: 14px; }
 .book-sub { flex: 0 !important; font-style: italic; color: var(--navy) !important; font-size: .93rem !important; margin-top: -4px; }
+.book-grid { grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.book-body { padding: 22px; }
+@media (max-width: 1080px) { .book-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin-inline: auto; } }
+@media (max-width: 600px) { .book-grid { grid-template-columns: 1fr; max-width: 380px; } }
+.book-body .btn { white-space: normal; text-align: center; padding: 13px 14px; font-size: .92rem; gap: 8px; }
+.book-body .btn .icon { width: 20px; height: 20px; }

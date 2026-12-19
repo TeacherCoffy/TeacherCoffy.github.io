@@ -64,13 +64,15 @@
 
     books_eyebrow: "Mes livres",
     books_title: "Les livres de Teacher Coffy",
-    books_sub: "Apprenez et pratiquez l'anglais à votre rythme avec mes livres. Pour commander un exemplaire ou connaître le prix, écrivez-moi sur WhatsApp.",
+    books_sub: "Des livres pour apprendre l'anglais, des histoires pour enfants et des guides pratiques. Pour commander un exemplaire ou connaître le prix, écrivez-moi sur WhatsApp.",
     b1_tag: "Débutants · A1–A2",
     b1_desc: "Le premier niveau de la collection <em>Parlons Anglais</em>, conçu pour les débutants francophones qui veulent comprendre et parler l'anglais de tous les jours.",
     b2_tag: "Enfants · 4 à 8 ans",
     b2_desc: "20 courtes histoires originales pleines de gentillesse, de courage et d'amitié, chacune avec une douce leçon. Avec des dessins à colorier, des cadres pour dessiner, des labyrinthes et des jeux des différences.",
     b3_tag: "Pour les jeunes apprenants",
     b3_desc: "Un cahier d'exercices pour aider les enfants à reconnaître, lire et pratiquer les mots courants de l'anglais (sight words).",
+    b4_tag: "Ebook · En français",
+    b4_desc: "Un guide complet pour obtenir un premier revenu en ligne depuis l'Afrique sans capital de départ : freelance, enseignement en ligne, ebooks, affiliation et plus, avec les sites, applications et outils pour chaque méthode, les moyens d'être payé et les arnaques à éviter.",
     book_cta: "Commander sur WhatsApp",
 
     method_eyebrow: "Méthode",

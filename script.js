@@ -92,6 +92,7 @@
     book_amazon: "Acheter sur Amazon",
     book_buy: "Acheter",
     hero_flag: "Anglais américain",
+    follow_t: "Suivez-moi pour des astuces d'anglais gratuites",
     col_t: "La collection complète Parlons Anglais",
     col_d: "Les <strong>3 niveaux</strong> en un seul achat, du débutant à l'avancé (A1 à C1).",
     col_cta: "Acheter la collection",

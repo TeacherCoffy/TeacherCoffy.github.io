@@ -12,7 +12,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_src", "sections")
 SITE = "https://www.teachercoffyenglish.com"
-V = "20261220g"  # bump when style.css or script.js change (refreshes browser caches)
+V = "20261220h"  # bump when style.css or script.js change (refreshes browser caches)
 
 
 def part(name):
@@ -105,7 +105,8 @@ JSONLD = """  <!-- Helps Google understand who you are -->
     "url": "https://www.teachercoffyenglish.com/",
     "image": "https://www.teachercoffyenglish.com/photo.jpg",
     "telephone": "+2250709411006",
-    "knowsLanguage": ["English", "French"]
+    "knowsLanguage": ["English", "French"],
+    "sameAs": ["https://www.tiktok.com/@teachercoffy", "https://www.youtube.com/@leonardkouassi283"]
   }
   </script>
 """

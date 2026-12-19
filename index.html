@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261219e">
+  <link rel="stylesheet" href="style.css?v=20261219f">
 
   <!-- Helps Google understand who you are -->
   <script type="application/ld+json">
@@ -66,7 +66,7 @@
           <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
           <button type="button" data-lang="fr" aria-pressed="false">FR</button>
         </div>
-        <a href="#contact" class="btn btn-small nav-cta" data-i18n="nav_cta">Free trial</a>
+        <a href="#book" data-lesson="trial" class="btn btn-small nav-cta" data-i18n="nav_cta">Free trial</a>
         <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
           <span></span><span></span><span></span>
         </button>
@@ -84,7 +84,7 @@
           <h1 data-i18n="hero_title">Speak English with <span class="highlight">confidence</span>, at work, in exams and in life.</h1>
           <p class="lead" data-i18n="hero_lead">Personalised one-to-one lessons built around your goals. Clear explanations, real conversation practice and steady, measurable progress, from beginner to advanced.</p>
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-lg" data-i18n="hero_cta">Book your free trial lesson</a>
+            <a href="#book" data-lesson="trial" class="btn btn-lg" data-i18n="hero_cta">Book your free trial lesson</a>
             <a href="https://wa.me/2250709411006?text=Hello%20Teacher%20Coffy!%20I%27m%20interested%20in%20English%20lessons." class="btn btn-lg btn-outline wa-link" target="_blank" rel="noopener">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
               <span>WhatsApp</span>
@@ -363,7 +363,7 @@
             <h3 data-i18n="p1_t">Conversation</h3>
             <p class="price">$20<span data-i18n="p1_u"> / 45 min</span></p>
             <ul data-i18n="p1_l"><li>Speaking &amp; fluency practice</li><li>Pronunciation feedback</li><li>Written corrections after class</li></ul>
-            <a href="#contact" class="btn btn-outline btn-full" data-i18n="p_cta">Book a lesson</a>
+            <a href="#book" data-lesson="conv" class="btn btn-outline btn-full" data-i18n="p_cta">Book a lesson</a>
           </article>
 
           <article class="price-card featured reveal">
@@ -371,14 +371,14 @@
             <h3 data-i18n="p2_t">General &amp; Business English</h3>
             <p class="price">$25<span data-i18n="p2_u"> / 60 min</span></p>
             <ul data-i18n="p2_l"><li>Full personalised programme</li><li>Materials &amp; homework included</li><li>Monthly progress review</li></ul>
-            <a href="#contact" class="btn btn-full" data-i18n="p_cta">Book a lesson</a>
+            <a href="#book" data-lesson="gen" class="btn btn-full" data-i18n="p_cta">Book a lesson</a>
           </article>
 
           <article class="price-card reveal">
             <h3 data-i18n="p3_t">Exam Preparation</h3>
             <p class="price">$30<span data-i18n="p3_u"> / 60 min</span></p>
             <ul data-i18n="p3_l"><li>IELTS, TOEFL, TOEIC &amp; school exams</li><li>Practice tests &amp; marking</li><li>Exam strategies</li></ul>
-            <a href="#contact" class="btn btn-outline btn-full" data-i18n="p_cta">Book a lesson</a>
+            <a href="#book" data-lesson="exam" class="btn btn-outline btn-full" data-i18n="p_cta">Book a lesson</a>
           </article>
         </div>
 
@@ -387,7 +387,88 @@
             <h3 data-i18n="pack_t">Save with a package</h3>
             <p data-i18n="pack_d">Book <strong>10 lessons</strong> and get <strong>1 lesson free</strong>.</p>
           </div>
-          <a href="#contact" class="btn btn-white" data-i18n="pack_cta">Ask about packages</a>
+          <a href="#book" data-qty="10" class="btn btn-white" data-i18n="pack_cta">Book a package</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOK A LIVE LESSON ============ -->
+    <section id="book" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="bk_eyebrow">Live lessons</p>
+          <h2 data-i18n="bk_title">Book a live lesson</h2>
+          <p data-i18n="bk_sub">Choose your lesson, pick a day and time that suit you, and send your request on WhatsApp. I'll confirm your lesson personally.</p>
+        </div>
+
+        <div class="book-wrap">
+          <aside class="book-info reveal">
+            <h3 data-i18n="bk_how">How it works</h3>
+            <ol class="book-steps">
+              <li><strong data-i18n="bk_s1t">Fill in the form</strong><span data-i18n="bk_s1d">Lesson type, number of lessons, preferred day, time and video platform.</span></li>
+              <li><strong data-i18n="bk_s2t">Send it on WhatsApp</strong><span data-i18n="bk_s2d">Your request opens in WhatsApp, ready to send to me.</span></li>
+              <li><strong data-i18n="bk_s3t">I confirm your lesson</strong><span data-i18n="bk_s3d">I reply with the confirmed time, the payment details and your video link.</span></li>
+              <li><strong data-i18n="bk_s4t">Meet me live</strong><span data-i18n="bk_s4d">One-to-one by video call on Zoom, Google Meet or WhatsApp.</span></li>
+            </ol>
+            <p class="book-tz"><span data-i18n="bk_tz">Your time zone:</span> <strong id="bk-tz">UTC</strong></p>
+          </aside>
+
+          <form class="contact-form booking-form reveal" id="booking-form" novalidate>
+            <label><span data-i18n="bk_lesson">Lesson</span>
+              <select name="lesson" id="bk-lesson">
+                <option value="trial" data-i18n="bk_l0">Free trial lesson · 30 min</option>
+                <option value="conv" data-i18n="bk_l1">Conversation · 45 min · $20</option>
+                <option value="gen" data-i18n="bk_l2">General &amp; Business English · 60 min · $25</option>
+                <option value="exam" data-i18n="bk_l3">Exam Preparation · 60 min · $30</option>
+              </select>
+            </label>
+            <div class="form-row">
+              <label><span data-i18n="bk_qty">Number of lessons</span>
+                <select name="qty" id="bk-qty">
+                  <option value="1" data-i18n="bk_q1">1 lesson</option>
+                  <option value="5" data-i18n="bk_q5">5 lessons</option>
+                  <option value="10" data-i18n="bk_q10">10 lessons + 1 free</option>
+                </select>
+              </label>
+              <label><span data-i18n="bk_platform">Video platform</span>
+                <select name="platform">
+                  <option>Zoom</option>
+                  <option>Google Meet</option>
+                  <option>WhatsApp</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label><span data-i18n="bk_date">Preferred day</span>
+                <input type="date" name="date" id="bk-date" required>
+              </label>
+              <label><span data-i18n="bk_time">Preferred time</span>
+                <input type="time" name="time" required step="900">
+              </label>
+            </div>
+            <div class="form-row">
+              <label><span data-i18n="f_name">Full name</span>
+                <input type="text" name="name" required autocomplete="name" data-i18n-ph="f_name_ph" placeholder="Your name">
+              </label>
+              <label><span data-i18n="f_level">Your level</span>
+                <select name="level">
+                  <option data-i18n="lv0">Not sure</option>
+                  <option data-i18n="lv1">Beginner</option>
+                  <option data-i18n="lv2">Intermediate</option>
+                  <option data-i18n="lv3">Advanced</option>
+                </select>
+              </label>
+            </div>
+            <label><span data-i18n="bk_note">Your goals (optional)</span>
+              <textarea name="note" rows="3" data-i18n-ph="bk_note_ph" placeholder="e.g. job interview in English next month"></textarea>
+            </label>
+            <p class="form-error" id="bk-error" role="alert" hidden data-i18n="bk_error">Please enter your name and choose a day and a time.</p>
+            <button type="submit" class="btn btn-whatsapp btn-full btn-lg">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span data-i18n="bk_send">Send my booking on WhatsApp</span>
+            </button>
+            <p class="form-note" data-i18n="bk_fnote">Your lesson is booked once I confirm it on WhatsApp.</p>
+          </form>
         </div>
       </div>
     </section>
@@ -438,7 +519,7 @@
           <p data-i18n="band_d">Book your free trial lesson today. It only takes a minute.</p>
         </div>
         <div class="cta-actions">
-          <a href="#contact" class="btn btn-white btn-lg" data-i18n="band_cta">Book a free trial</a>
+          <a href="#book" data-lesson="trial" class="btn btn-white btn-lg" data-i18n="band_cta">Book a free trial</a>
           <a href="https://wa.me/2250709411006?text=Hello%20Teacher%20Coffy!%20I%27m%20interested%20in%20English%20lessons." class="btn btn-whatsapp btn-lg wa-link" target="_blank" rel="noopener">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             <span>WhatsApp</span>
@@ -583,6 +664,6 @@
     </defs>
   </svg>
 
-  <script src="script.js?v=20261219e"></script>
+  <script src="script.js?v=20261219f"></script>
 </body>
 </html>

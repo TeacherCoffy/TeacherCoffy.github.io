@@ -105,7 +105,31 @@
     p_popular: "Le plus populaire",
     pack_t: "Économisez avec un forfait",
     pack_d: "Réservez <strong>10 cours</strong> et recevez <strong>1 cours offert</strong>.",
-    pack_cta: "Demander un forfait",
+    pack_cta: "Réserver un forfait",
+    bk_eyebrow: "Cours en direct",
+    bk_title: "Réserver un cours en direct",
+    bk_sub: "Choisissez votre cours, le jour et l'heure qui vous conviennent, puis envoyez votre demande sur WhatsApp. Je confirme personnellement votre cours.",
+    bk_how: "Comment ça marche",
+    bk_s1t: "Remplissez le formulaire", bk_s1d: "Type de cours, nombre de cours, jour, heure et plateforme vidéo souhaités.",
+    bk_s2t: "Envoyez-le sur WhatsApp", bk_s2d: "Votre demande s'ouvre dans WhatsApp, prête à m'être envoyée.",
+    bk_s3t: "Je confirme votre cours", bk_s3d: "Je vous réponds avec l'horaire confirmé, les modalités de paiement et votre lien vidéo.",
+    bk_s4t: "On se retrouve en direct", bk_s4d: "Cours particulier en visio sur Zoom, Google Meet ou WhatsApp.",
+    bk_tz: "Votre fuseau horaire&nbsp;:",
+    bk_lesson: "Cours",
+    bk_l0: "Cours d'essai gratuit · 30 min",
+    bk_l1: "Conversation · 45 min · 20 $",
+    bk_l2: "Anglais général &amp; professionnel · 60 min · 25 $",
+    bk_l3: "Préparation aux examens · 60 min · 30 $",
+    bk_qty: "Nombre de cours",
+    bk_q1: "1 cours", bk_q5: "5 cours", bk_q10: "10 cours + 1 offert",
+    bk_platform: "Plateforme vidéo",
+    bk_date: "Jour souhaité",
+    bk_time: "Heure souhaitée",
+    bk_note: "Vos objectifs (facultatif)",
+    bk_note_ph: "ex. : entretien d'embauche en anglais le mois prochain",
+    bk_error: "Veuillez indiquer votre nom et choisir un jour et une heure.",
+    bk_send: "Envoyer ma réservation sur WhatsApp",
+    bk_fnote: "Votre cours est réservé dès que je le confirme sur WhatsApp.",
 
     faq_eyebrow: "FAQ",
     faq_title: "Questions fréquentes",
@@ -276,5 +300,59 @@
       f.message.value.trim()
     ].join("\n");
     window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+  // ---------- Live lesson booking → opens WhatsApp ----------
+  const bForm = document.getElementById("booking-form");
+  const bErr = document.getElementById("bk-error");
+  const bDate = document.getElementById("bk-date");
+  const pad = n => String(n).padStart(2, "0");
+  const today = new Date();
+  bDate.min = today.getFullYear() + "-" + pad(today.getMonth() + 1) + "-" + pad(today.getDate());
+  let tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* ignore */ }
+  const off = -today.getTimezoneOffset();
+  const utc = "UTC" + (off >= 0 ? "+" : "-") + pad(Math.floor(Math.abs(off) / 60)) + ":" + pad(Math.abs(off) % 60);
+  const tzLabel = tz && tz !== "UTC" ? tz + " (" + utc + ")" : utc;
+  document.getElementById("bk-tz").textContent = tzLabel;
+
+  // Pricing / trial buttons pre-select the lesson or package
+  document.querySelectorAll('a[href="#book"]').forEach(a => {
+    a.addEventListener("click", () => {
+      if (a.dataset.lesson) bForm.elements.lesson.value = a.dataset.lesson;
+      if (a.dataset.qty) {
+        bForm.elements.qty.value = a.dataset.qty;
+        if (bForm.elements.lesson.value === "trial") bForm.elements.lesson.value = "gen";
+      }
+      if (a.dataset.lesson === "trial") bForm.elements.qty.value = "1";
+    });
+  });
+
+  bForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = bForm.elements;
+    const checks = [[f.name, f.name.value.trim()], [f.date, f.date.value], [f.time, f.time.value]];
+    let ok = true;
+    checks.forEach(([el, valid]) => { el.classList.toggle("invalid", !valid); if (!valid) ok = false; });
+    bErr.hidden = ok;
+    if (!ok) return;
+
+    const fr = currentLang === "fr";
+    const opt = sel => sel.options[sel.selectedIndex].textContent.trim();
+    const d = new Date(f.date.value + "T12:00:00");
+    let dateTxt = f.date.value;
+    try { dateTxt = d.toLocaleDateString(fr ? "fr-FR" : "en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (err) { /* keep ISO */ }
+    const lines = [
+      fr ? "Bonjour Teacher Coffy ! Je souhaite réserver un cours en direct." : "Hello Teacher Coffy! I'd like to book a live lesson.",
+      "",
+      (fr ? "Cours : " : "Lesson: ") + opt(f.lesson),
+      (fr ? "Nombre de cours : " : "Number of lessons: ") + opt(f.qty),
+      (fr ? "Jour souhaité : " : "Preferred day: ") + dateTxt,
+      (fr ? "Heure souhaitée : " : "Preferred time: ") + f.time.value + " (" + tzLabel + ")",
+      (fr ? "Plateforme : " : "Platform: ") + f.platform.value,
+      (fr ? "Nom : " : "Name: ") + f.name.value.trim(),
+      (fr ? "Niveau : " : "Level: ") + f.level.value
+    ];
+    if (f.note.value.trim()) lines.push((fr ? "Objectifs : " : "Goals: ") + f.note.value.trim());
+    window.location.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
   });
 })();

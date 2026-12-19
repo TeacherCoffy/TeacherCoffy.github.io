@@ -455,3 +455,20 @@ h1 .highlight { z-index: 0; }
 @media (max-width: 600px) { .book-grid { grid-template-columns: 1fr; max-width: 380px; } }
 .book-cover.has-img.fit img { object-fit: contain; background: #fff; }
 .book-body .btn + .btn { margin-top: 10px; }
+
+/* Live lesson booking */
+.book-wrap { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 36px; align-items: start; }
+.book-info { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 34px; box-shadow: var(--shadow); }
+.book-info h3 { color: #fff; margin-bottom: 20px; }
+.book-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; counter-reset: bk; }
+.book-steps li { position: relative; padding-left: 48px; counter-increment: bk; }
+.book-steps li::before { content: counter(bk); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.book-steps strong { display: block; color: #fff; margin-bottom: 2px; }
+.book-steps span { color: rgba(255,255,255,.78); font-size: .95rem; }
+.book-tz { margin: 26px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.8); font-size: .92rem; }
+.book-tz strong { color: #fff; }
+@media (max-width: 960px) { .book-wrap { grid-template-columns: 1fr; max-width: 680px; margin-inline: auto; } }
+.book-wrap > * { min-width: 0; }
+.booking-form input[type="date"], .booking-form input[type="time"] { min-width: 0; -webkit-appearance: none; appearance: none; min-height: 50px; }
+@media (max-width: 960px) { .book-wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .book-info { padding: 26px 20px; } }

@@ -1,0 +1,74 @@
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section">
+      <div class="container contact">
+        <div class="contact-info reveal">
+          <p class="eyebrow" data-i18n="contact_eyebrow">Contact</p>
+          <h2 data-i18n="contact_title">Let's talk about your goals</h2>
+          <p data-i18n="contact_sub">Send me a message and I'll reply within 24 hours. The fastest way to reach me is WhatsApp.</p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="ci"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+              <div><small>WhatsApp</small><a class="wa-link" href="https://wa.me/2250709411006?text=Hello%20Teacher%20Coffy!%20I%27m%20interested%20in%20English%20lessons." target="_blank" rel="noopener">+225 07 09 41 10 06</a></div>
+            </li>
+            <li>
+              <span class="ci"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg></span>
+              <div><small data-i18n="ci_phone">Phone</small><a href="tel:+2250709411006">+225 07 09 41 10 06</a></div>
+            </li>
+            <li>
+              <span class="ci"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <div><small>Email</small><a href="mailto:leokoffinews@gmail.com">leokoffinews@gmail.com</a></div>
+            </li>
+            <li>
+              <span class="ci"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+              <div><small data-i18n="ci_hours">Availability</small><span data-i18n="ci_hours_v">Monday – Saturday, online</span></div>
+            </li>
+          </ul>
+
+          <a class="btn btn-whatsapp wa-link" href="https://wa.me/2250709411006?text=Hello%20Teacher%20Coffy!%20I%27m%20interested%20in%20English%20lessons." target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <span data-i18n="wa_btn">Chat on WhatsApp</span>
+          </a>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-row">
+            <label><span data-i18n="f_name">Full name</span>
+              <input type="text" name="name" required autocomplete="name" data-i18n-ph="f_name_ph" placeholder="Your name">
+            </label>
+            <label><span data-i18n="f_email">Email</span>
+              <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+            </label>
+          </div>
+          <div class="form-row">
+            <label><span data-i18n="f_phone">Phone / WhatsApp</span>
+              <input type="tel" name="phone" autocomplete="tel" data-i18n-ph="f_phone_ph" placeholder="Optional">
+            </label>
+            <label><span data-i18n="f_level">Your level</span>
+              <select name="level">
+                <option data-i18n="lv0">Not sure</option>
+                <option data-i18n="lv1">Beginner</option>
+                <option data-i18n="lv2">Intermediate</option>
+                <option data-i18n="lv3">Advanced</option>
+              </select>
+            </label>
+          </div>
+          <label><span data-i18n="f_course">I'm interested in</span>
+            <select name="course">
+              <option data-i18n="o0">Free trial lesson</option>
+              <option data-i18n="o1">General English</option>
+              <option data-i18n="o2">Conversation &amp; Fluency</option>
+              <option data-i18n="o3">Business English</option>
+              <option data-i18n="o4">Exam Preparation</option>
+              <option data-i18n="o5">Other question</option>
+            </select>
+          </label>
+          <label><span data-i18n="f_msg">Message</span>
+            <textarea name="message" rows="5" required data-i18n-ph="f_msg_ph" placeholder="Tell me about your goals and when you are available…"></textarea>
+          </label>
+          <p class="form-error" id="form-error" role="alert" hidden data-i18n="f_error">Please fill in your name, a valid email and a message.</p>
+          <button type="submit" class="btn btn-full btn-lg" data-i18n="f_send">Send message</button>
+          <p class="form-note" data-i18n="f_note">This opens your email app with your message ready to send.</p>
+        </form>
+      </div>
+    </section>

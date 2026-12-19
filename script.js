@@ -18,6 +18,20 @@
     logo_sub: "Professeur d'anglais",
     nav_about: "À propos", nav_courses: "Cours", nav_method: "Méthode", nav_pricing: "Tarifs",
     nav_books: "Livres",
+    nav_home: "Accueil", nav_lessons: "Cours &amp; tarifs", nav_book: "Réserver un cours",
+    ph_about_t: "À propos de Teacher Coffy",
+    ph_about_d: "Un professeur d'anglais certifié, passionné par les langues et par vos progrès.",
+    ph_contact_t: "Me contacter",
+    ph_contact_d: "Une question sur les cours ou les livres&nbsp;? Envoyez-moi un message, je vous réponds sous 24 heures.",
+    home_about_p: "Je suis professeur d'anglais certifié par le Ministère de l'Éducation nationale de Côte d'Ivoire, diplômé de l'ENS d'Abidjan, de l'Université de Bouaké et de l'Université de Cergy. Depuis plus de quatre ans, j'aide élèves, étudiants et professionnels à parler anglais avec assurance.",
+    home_about_more: "En savoir plus sur moi",
+    home_courses_more: "Voir les cours et les tarifs",
+    home_books_t: "La collection Parlons Anglais",
+    home_books_p: "Trois livres pour apprendre l'anglais américain pas à pas, écrits pour les francophones, du niveau débutant au niveau avancé.",
+    home_books_more: "Voir tous mes livres",
+    nf_t: "Désolé, cette page n'existe pas",
+    nf_d: "Le lien est peut-être erroné ou la page a été déplacée.",
+    nf_home: "Retour à l'accueil",
     nav_faq: "FAQ", nav_contact: "Contact", nav_cta: "Cours d'essai",
 
     hero_eyebrow: "Professeur d'anglais certifié · Cours en ligne",
@@ -82,7 +96,7 @@
 
     method_eyebrow: "Méthode",
     method_title: "Commencez en quatre étapes simples",
-    s1_t: "Contactez-moi", s1_d: "Envoyez un message par WhatsApp, téléphone, e-mail ou via le formulaire ci-dessous.",
+    s1_t: "Contactez-moi", s1_d: "Envoyez un message par WhatsApp, téléphone, e-mail ou via le formulaire de contact.",
     s2_t: "Cours d'essai gratuit", s2_d: "Une séance de 30 minutes pour faire connaissance, évaluer votre niveau et parler de vos objectifs.",
     s3_t: "Votre programme personnel", s3_d: "Je prépare un programme et un emploi du temps adaptés à vos besoins et à vos disponibilités.",
     s4_t: "Apprenez &amp; progressez", s4_d: "Des cours réguliers, des devoirs et des retours pour mesurer vos progrès.",
@@ -152,7 +166,7 @@
     band_cta: "Réserver un cours d'essai",
 
     contact_eyebrow: "Contact",
-    contact_title: "Réservez votre cours d'essai gratuit",
+    contact_title: "Parlons de vos objectifs",
     contact_sub: "Envoyez-moi un message et je vous réponds sous 24 heures. Le plus rapide est de me contacter sur WhatsApp.",
     ci_phone: "Téléphone",
     ci_hours: "Disponibilités",
@@ -177,12 +191,10 @@
     to_top: "Haut de page ↑"
   };
 
+  // Page title and description in both languages come from the <body> tag
   const META = {
-    en: { title: document.title, desc: document.querySelector('meta[name="description"]').content },
-    fr: {
-      title: "Teacher Coffy · Professeur d'anglais certifié · Cours en ligne",
-      desc: "Professeur d'anglais certifié avec plus de 4 ans d'expérience. Cours particuliers en ligne pour adultes, professionnels, étudiants et adolescents : anglais général, conversation, anglais professionnel et préparation aux examens. Cours d'essai gratuit."
-    }
+    en: { title: document.body.dataset.titleEn, desc: document.body.dataset.descEn },
+    fr: { title: document.body.dataset.titleFr, desc: document.body.dataset.descFr }
   };
 
   // Remember the English originals so we can switch back
@@ -244,26 +256,13 @@
   links.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
 
-  // ---------- Header shadow + active section ----------
+  // ---------- Header shadow ----------
   const header = document.getElementById("header");
   const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 10);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  const navMap = {};
-  links.querySelectorAll('a[href^="#"]').forEach(a => { navMap[a.getAttribute("href").slice(1)] = a; });
-
   if ("IntersectionObserver" in window) {
-    const secObs = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting && navMap[en.target.id]) {
-          Object.values(navMap).forEach(a => a.classList.remove("active"));
-          navMap[en.target.id].classList.add("active");
-        }
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    Object.keys(navMap).forEach(id => { const s = document.getElementById(id); if (s) secObs.observe(s); });
-
     // Reveal on scroll
     const revObs = new IntersectionObserver(entries => {
       entries.forEach(en => {
@@ -278,7 +277,7 @@
   // ---------- Contact form → opens email app ----------
   const form = document.getElementById("contact-form");
   const errorBox = document.getElementById("form-error");
-  form.addEventListener("submit", e => {
+  if (form) form.addEventListener("submit", e => {
     e.preventDefault();
     const f = form.elements;
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim());
@@ -303,6 +302,7 @@
   });
   // ---------- Live lesson booking → opens WhatsApp ----------
   const bForm = document.getElementById("booking-form");
+  if (bForm) {
   const bErr = document.getElementById("bk-error");
   const bDate = document.getElementById("bk-date");
   const pad = n => String(n).padStart(2, "0");
@@ -315,17 +315,11 @@
   const tzLabel = tz && tz !== "UTC" ? tz + " (" + utc + ")" : utc;
   document.getElementById("bk-tz").textContent = tzLabel;
 
-  // Pricing / trial buttons pre-select the lesson or package
-  document.querySelectorAll('a[href="#book"]').forEach(a => {
-    a.addEventListener("click", () => {
-      if (a.dataset.lesson) bForm.elements.lesson.value = a.dataset.lesson;
-      if (a.dataset.qty) {
-        bForm.elements.qty.value = a.dataset.qty;
-        if (bForm.elements.lesson.value === "trial") bForm.elements.lesson.value = "gen";
-      }
-      if (a.dataset.lesson === "trial") bForm.elements.qty.value = "1";
-    });
-  });
+  // Links such as /booking/?lesson=exam&qty=10 pre-select the lesson or package
+  const params = new URLSearchParams(window.location.search);
+  const pLesson = params.get("lesson"), pQty = params.get("qty");
+  if (pLesson && bForm.querySelector('#bk-lesson option[value="' + pLesson + '"]')) bForm.elements.lesson.value = pLesson;
+  if (pQty && bForm.querySelector('#bk-qty option[value="' + pQty + '"]')) bForm.elements.qty.value = pQty;
 
   bForm.addEventListener("submit", e => {
     e.preventDefault();
@@ -355,4 +349,5 @@
     if (f.note.value.trim()) lines.push((fr ? "Objectifs : " : "Goals: ") + f.note.value.trim());
     window.location.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
   });
+  }
 })();

@@ -17,6 +17,7 @@
   const FR = {
     logo_sub: "Professeur d'anglais",
     nav_about: "À propos", nav_courses: "Cours", nav_method: "Méthode", nav_pricing: "Tarifs",
+    nav_books: "Livres",
     nav_faq: "FAQ", nav_contact: "Contact", nav_cta: "Cours d'essai",
 
     hero_eyebrow: "Professeur d'anglais certifié · Cours en ligne",
@@ -60,6 +61,17 @@
     c4_t: "Préparation aux examens",
     c4_d: "Un entraînement ciblé et des tests blancs pour obtenir le score dont vous avez besoin.",
     c4_l: "<li>IELTS, TOEFL, TOEIC</li><li>Examens scolaires &amp; universitaires</li><li>Stratégies d'examen &amp; tests blancs</li>",
+
+    books_eyebrow: "Mes livres",
+    books_title: "Les livres de Teacher Coffy",
+    books_sub: "Apprenez et pratiquez l'anglais à votre rythme avec mes livres. Pour commander un exemplaire ou connaître le prix, écrivez-moi sur WhatsApp.",
+    b1_tag: "Apprendre l'anglais",
+    b1_desc: "Le premier tome de <em>Parlons Anglais</em>, un livre d'apprentissage de l'anglais conçu pour les francophones.",
+    b2_tag: "Lecture en anglais",
+    b2_desc: "Un livre en anglais de Teacher Coffy, idéal pour développer la lecture et prendre plaisir à la langue.",
+    b3_tag: "Pour les jeunes apprenants",
+    b3_desc: "Un cahier d'exercices pour aider les enfants à reconnaître, lire et pratiquer les mots courants de l'anglais (sight words).",
+    book_cta: "Commander sur WhatsApp",
 
     method_eyebrow: "Méthode",
     method_title: "Commencez en quatre étapes simples",
@@ -166,6 +178,12 @@
 
     const waHref = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(WA_TEXT[lang]);
     document.querySelectorAll(".wa-link").forEach(a => { a.href = waHref; });
+    document.querySelectorAll(".wa-book").forEach(a => {
+      const msg = (lang === "fr"
+        ? "Bonjour Teacher Coffy ! Je souhaite commander votre livre : "
+        : "Hello Teacher Coffy! I'd like to order your book: ") + a.dataset.book;
+      a.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+    });
 
     document.querySelectorAll(".lang-switch button").forEach(b => {
       const on = b.dataset.lang === lang;

@@ -31,17 +31,17 @@
 
     t1_title: "4+ ans", t1_text: "d'expérience",
     t2_title: "Certifié", t2_text: "par le Ministère de l'Éducation",
-    t3_title: "Universitaire", t3_text: "Bouaké &amp; Cergy (France)",
+    t3_title: "Diplômé", t3_text: "ENS Abidjan, Bouaké &amp; Cergy",
     t4_title: "En ligne", t4_text: "apprenez où que vous soyez",
 
     about_eyebrow: "À propos",
     about_title: "Un professeur attentif à vos progrès",
     about_p1: "Bonjour, je suis <strong>Teacher Coffy</strong>, professeur d'anglais certifié par le <strong>Ministère de l'Éducation nationale de Côte d'Ivoire</strong>. J'enseigne dans les collèges et lycées, et depuis plus de quatre ans j'aide élèves, étudiants et professionnels à améliorer leur anglais et à atteindre leurs objectifs.",
-    about_p2: "Je suis diplômé de l'<strong>Université de Bouaké</strong> en Côte d'Ivoire et de l'<strong>Université de Cergy</strong> en France. Passionné de langues, je propose des cours structurés mais détendus : je commence par comprendre votre niveau et vos objectifs, puis je construis un programme adapté, avec de la pratique orale, une grammaire et un vocabulaire clairs, et des conseils que vous pouvez appliquer immédiatement.",
+    about_p2: "Je suis diplômé de l'<strong>École Normale Supérieure (ENS) d'Abidjan</strong>, ainsi que de l'<strong>Université de Bouaké</strong> en Côte d'Ivoire et de l'<strong>Université de Cergy</strong> en France. Passionné de langues, je propose des cours structurés mais détendus : je commence par comprendre votre niveau et vos objectifs, puis je construis un programme adapté, avec de la pratique orale, une grammaire et un vocabulaire clairs, et des conseils que vous pouvez appliquer immédiatement.",
     about_p3: "Étant moi-même francophone, je comprends les difficultés des apprenants francophones et je peux expliquer les points difficiles en français lorsque c'est utile.",
     cred_title: "Diplômes &amp; expérience",
     cred1_t: "Professeur certifié", cred1_d: "Ministère de l'Éducation nationale, Côte d'Ivoire",
-    cred2_t: "Diplômé de l'université", cred2_d: "Université de Bouaké (Côte d'Ivoire) &amp; Université de Cergy (France)",
+    cred2_t: "Diplômes &amp; formation", cred2_d: "École Normale Supérieure (ENS) d'Abidjan · Université de Bouaké (Côte d'Ivoire) · Université de Cergy (France)",
     cred3_t: "Plus de 4 ans d'enseignement", cred3_d: "Collèges et lycées en Côte d'Ivoire",
     cred4_t: "Passionné de langues", cred4_d: "Accompagnement bilingue anglais &amp; français",
 

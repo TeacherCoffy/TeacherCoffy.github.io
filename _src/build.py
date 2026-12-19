@@ -12,7 +12,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_src", "sections")
 SITE = "https://www.teachercoffyenglish.com"
-V = "20261220d"  # bump when style.css or script.js change (refreshes browser caches)
+V = "20261220e"  # bump when style.css or script.js change (refreshes browser caches)
 
 
 def part(name):
@@ -177,7 +177,8 @@ def home():
           <a class="teaser-book reveal" href="/books/"><img src="/books/parlons-anglais-2.jpg" alt="Parlons Anglais, Niveau 2" width="640" height="967" loading="lazy"><span>Niveau 2 · B1–B2</span></a>
           <a class="teaser-book reveal" href="/books/"><img src="/books/parlons-anglais-3.jpg" alt="Parlons Anglais, Niveau 3" width="640" height="967" loading="lazy"><span>Niveau 3 · C1</span></a>
         </div>
-""" + more_link("/books/", "home_books_more", "See all my books") + """      </div>
+        <div class="section-more reveal"><a href="https://kggyyipa.mychariow.shop/prd_lpbcyiiw" class="btn" target="_blank" rel="noopener" data-i18n="col_cta">Buy the collection</a> <a href="/books/" class="btn btn-outline" data-i18n="home_books_more">See all my books</a></div>
+      </div>
     </section>
 
 """

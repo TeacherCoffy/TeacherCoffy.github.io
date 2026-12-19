@@ -518,3 +518,8 @@ h1 .highlight { z-index: 0; }
 .book-link a { color: var(--blue); font-weight: 600; text-decoration: none; }
 .book-link a:hover { text-decoration: underline; }
 .book-cover.has-img.fit.fit-sw, .book-cover.has-img.fit.fit-sw img { background: linear-gradient(#7fd3ff 0 50%, #6cbe4f 50% 100%); }
+
+/* Parlons Anglais collection banner (books page) */
+.collection-banner { max-width: 980px; margin: 0 auto 32px; }
+.section-more .btn + .btn { margin-left: 10px; }
+@media (max-width: 600px) { .section-more .btn + .btn { margin: 10px 0 0; } }

@@ -23,9 +23,18 @@
             <label><span data-i18n="bk_lesson">Lesson</span>
               <select name="lesson" id="bk-lesson">
                 <option value="trial" data-i18n="bk_l0">Free trial lesson · 30 min</option>
-                <option value="conv" data-i18n="bk_l1">Conversation · 45 min · $20</option>
-                <option value="gen" data-i18n="bk_l2">General &amp; Business English · 60 min · $25</option>
-                <option value="exam" data-i18n="bk_l3">Exam Preparation · 60 min · $30</option>
+                <option value="conv" data-i18n="bk_l1" data-price="conv">Conversation · 45 min</option>
+                <option value="gen" data-i18n="bk_l2" data-price="gen">General &amp; Business English · 60 min</option>
+                <option value="exam" data-i18n="bk_l3" data-price="exam">Exam Preparation · 60 min</option>
+              </select>
+            </label>
+            <label><span data-i18n="bk_cur">Currency</span>
+              <select id="bk-cur" class="cur-select">
+                <option value="USD">$ USD – US dollar</option>
+                <option value="EUR" data-i18n="cur_eur">€ EUR – Euro</option>
+                <option value="XOF">FCFA – Franc CFA</option>
+                <option value="GBP" data-i18n="cur_gbp">£ GBP – British pound</option>
+                <option value="CAD" data-i18n="cur_cad">$ CAD – Canadian dollar</option>
               </select>
             </label>
             <div class="form-row">

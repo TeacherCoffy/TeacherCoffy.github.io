@@ -5,12 +5,19 @@
           <p class="eyebrow" data-i18n="pricing_eyebrow">Pricing</p>
           <h2 data-i18n="pricing_title">Simple, transparent prices</h2>
           <p data-i18n="pricing_sub">Your first 30-minute trial lesson is <strong>free</strong>. No commitment.</p>
+          <div class="cur-switch" role="group" aria-label="Currency">
+            <button type="button" data-cur="USD">$ USD</button>
+            <button type="button" data-cur="EUR">€ EUR</button>
+            <button type="button" data-cur="XOF">FCFA</button>
+            <button type="button" data-cur="GBP">£ GBP</button>
+            <button type="button" data-cur="CAD">$ CAD</button>
+          </div>
         </div>
 
         <div class="price-grid">
           <article class="price-card reveal">
             <h3 data-i18n="p1_t">Conversation</h3>
-            <p class="price">$20<span data-i18n="p1_u"> / 45 min</span></p>
+            <p class="price"><b class="amt" data-price="conv">$20</b><span data-i18n="p1_u"> / 45 min</span></p>
             <ul data-i18n="p1_l"><li>Speaking &amp; fluency practice</li><li>Pronunciation feedback</li><li>Written corrections after class</li></ul>
             <a href="/booking/?lesson=conv" class="btn btn-outline btn-full" data-i18n="p_cta">Book a lesson</a>
           </article>
@@ -18,14 +25,14 @@
           <article class="price-card featured reveal">
             <span class="tag" data-i18n="p_popular">Most popular</span>
             <h3 data-i18n="p2_t">General &amp; Business English</h3>
-            <p class="price">$25<span data-i18n="p2_u"> / 60 min</span></p>
+            <p class="price"><b class="amt" data-price="gen">$25</b><span data-i18n="p2_u"> / 60 min</span></p>
             <ul data-i18n="p2_l"><li>Full personalised programme</li><li>Materials &amp; homework included</li><li>Monthly progress review</li></ul>
             <a href="/booking/?lesson=gen" class="btn btn-full" data-i18n="p_cta">Book a lesson</a>
           </article>
 
           <article class="price-card reveal">
             <h3 data-i18n="p3_t">Exam Preparation</h3>
-            <p class="price">$30<span data-i18n="p3_u"> / 60 min</span></p>
+            <p class="price"><b class="amt" data-price="exam">$30</b><span data-i18n="p3_u"> / 60 min</span></p>
             <ul data-i18n="p3_l"><li>IELTS, TOEFL, TOEIC &amp; school exams</li><li>Practice tests &amp; marking</li><li>Exam strategies</li></ul>
             <a href="/booking/?lesson=exam" class="btn btn-outline btn-full" data-i18n="p_cta">Book a lesson</a>
           </article>

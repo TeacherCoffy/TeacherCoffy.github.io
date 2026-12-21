@@ -92,6 +92,10 @@
     book_amazon: "Acheter sur Amazon",
     book_buy: "Acheter",
     hero_flag: "Anglais américain",
+    bk_cur: "Devise",
+    cur_eur: "€ EUR – Euro",
+    cur_gbp: "£ GBP – Livre sterling",
+    cur_cad: "$ CAD – Dollar canadien",
     follow_t: "Suivez-moi pour des astuces d'anglais gratuites",
     col_t: "La collection complète Parlons Anglais",
     col_d: "Les <strong>3 niveaux</strong> en un seul achat, du débutant à l'avancé (A1 à C1).",
@@ -137,9 +141,9 @@
     bk_tz: "Votre fuseau horaire&nbsp;:",
     bk_lesson: "Cours",
     bk_l0: "Cours d'essai gratuit · 30 min",
-    bk_l1: "Conversation · 45 min · 20 $",
-    bk_l2: "Anglais général &amp; professionnel · 60 min · 25 $",
-    bk_l3: "Préparation aux examens · 60 min · 30 $",
+    bk_l1: "Conversation · 45 min",
+    bk_l2: "Anglais général &amp; professionnel · 60 min",
+    bk_l3: "Préparation aux examens · 60 min",
     bk_qty: "Nombre de cours",
     bk_q1: "1 cours", bk_q5: "5 cours", bk_q10: "10 cours + 1 offert",
     bk_platform: "Plateforme vidéo",
@@ -209,6 +213,59 @@
   textEls.forEach(el => { el.dataset.en = el.innerHTML; });
   phEls.forEach(el => { el.dataset.enPh = el.placeholder; });
 
+  // ---------- Currencies (fixed, rounded prices per lesson) ----------
+  const PRICES = {
+    USD: { conv: 20, gen: 25, exam: 30 },
+    EUR: { conv: 19, gen: 23, exam: 28 },
+    XOF: { conv: 12500, gen: 15000, exam: 18000 },
+    GBP: { conv: 16, gen: 20, exam: 24 },
+    CAD: { conv: 28, gen: 35, exam: 42 }
+  };
+  function fmtPrice(cur, n, lang) {
+    const num = n.toLocaleString(lang === "fr" ? "fr-FR" : "en-US").replace(/[\u202f\u00a0,]/g, lang === "fr" ? "\u00a0" : ",");
+    if (cur === "XOF") return num + "\u00a0FCFA";
+    if (lang === "fr") return num + "\u00a0" + { USD: "$\u00a0US", EUR: "€", GBP: "£", CAD: "$\u00a0CA" }[cur];
+    return { USD: "$", EUR: "€", GBP: "£", CAD: "CA$" }[cur] + num;
+  }
+  function guessCurrency() {
+    let tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* ignore */ }
+    if (/^Africa\/(Abidjan|Dakar|Bamako|Ouagadougou|Niamey|Lome|Porto-Novo|Bissau|Douala|Libreville|Brazzaville|Bangui|Ndjamena|Malabo)$/.test(tz)) return "XOF";
+    if (tz === "Europe/London") return "GBP";
+    if (/^America\/(Toronto|Vancouver|Montreal|Halifax|Winnipeg|Edmonton|Regina|St_Johns|Moncton|Whitehorse|Iqaluit)$/.test(tz)) return "CAD";
+    if (/^Europe\//.test(tz)) return "EUR";
+    return "USD";
+  }
+  let currentCur = null;
+  try { currentCur = localStorage.getItem("cur"); } catch (e) { /* ignore */ }
+  if (!PRICES[currentCur]) currentCur = guessCurrency();
+
+  function renderPrices() {
+    const lang = document.documentElement.lang === "fr" ? "fr" : "en";
+    const P = PRICES[currentCur];
+    document.querySelectorAll(".amt[data-price]").forEach(el => {
+      const t = fmtPrice(currentCur, P[el.dataset.price], lang);
+      el.innerHTML = currentCur === "XOF" ? t.replace("\u00a0FCFA", '<small class="cur-code">FCFA</small>') : t;
+    });
+    document.querySelectorAll("option[data-price]").forEach(o => {
+      o.textContent = o.textContent.split(" · ").slice(0, 2).join(" · ") + " · " + fmtPrice(currentCur, P[o.dataset.price], lang);
+    });
+    document.querySelectorAll(".cur-switch button").forEach(b => {
+      const on = b.dataset.cur === currentCur;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    document.querySelectorAll(".cur-select").forEach(s => { s.value = currentCur; });
+  }
+  function setCurrency(cur) {
+    if (!PRICES[cur]) return;
+    currentCur = cur;
+    try { localStorage.setItem("cur", cur); } catch (e) { /* ignore */ }
+    renderPrices();
+  }
+  document.querySelectorAll(".cur-switch button").forEach(b => b.addEventListener("click", () => setCurrency(b.dataset.cur)));
+  document.querySelectorAll(".cur-select").forEach(s => s.addEventListener("change", () => setCurrency(s.value)));
+
   let currentLang = "en";
 
   function setLang(lang) {
@@ -239,6 +296,7 @@
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on);
     });
+    renderPrices();
     try { localStorage.setItem("lang", lang); } catch (e) { /* ignore */ }
   }
 

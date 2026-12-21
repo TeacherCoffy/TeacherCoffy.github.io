@@ -552,3 +552,19 @@ h1 .highlight { z-index: 0; }
 .btn-tiktok:hover { background: #222; border-color: #222; color: #fff; }
 .btn-youtube { background: #ff0000; border-color: #ff0000; color: #fff; }
 .btn-youtube:hover { background: #d90000; border-color: #d90000; color: #fff; }
+
+/* Currency switch (pricing) */
+.cur-switch {
+  display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 18px;
+  background: #fff; border: 1px solid var(--blue-100); border-radius: 999px; padding: 4px;
+}
+.cur-switch button {
+  border: 0; background: none; cursor: pointer; font: inherit; font-size: .88rem; font-weight: 600;
+  color: var(--navy); padding: 7px 14px; border-radius: 999px; transition: background .2s, color .2s;
+}
+.cur-switch button:hover { background: var(--blue-50); }
+.cur-switch button.active { background: var(--blue); color: #fff; }
+.price .amt { font: inherit; color: inherit; }
+@media (max-width: 600px) { .cur-switch { border-radius: 18px; } .cur-switch button { padding: 7px 11px; } }
+.price .cur-code { font-size: .42em; font-weight: 700; margin-left: 5px; letter-spacing: .02em; }
+.price > span { white-space: nowrap; }

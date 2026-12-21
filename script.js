@@ -335,9 +335,11 @@
         if (!list.length) return;
         grid.innerHTML = list.map(v =>
           '<a class="video-card" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener" data-id="' + v.id + '">' +
-            '<span class="video-thumb"><img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">' +
+            '<span class="video-thumb' + (v.short ? " is-short" : "") + '">' +
+              (v.short ? '<img class="video-blur" src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="" loading="lazy">' : "") +
+              '<img class="video-img" src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">' +
             '<span class="video-play" aria-hidden="true"></span>' + (v.short ? '<span class="video-badge">Short</span>' : "") + '</span>' +
-            '<span class="video-info"><strong>' + esc(v.title) + '</strong><time datetime="' + esc(v.published || "") + '"></time></span>' +
+            '<span class="video-info"><strong>' + esc(v.title.replace(/\s*#\w+/g, "").trim() || v.title) + '</strong><time datetime="' + esc(v.published || "") + '"></time></span>' +
           "</a>").join("");
         window.__renderVideoDates();
         vSection.hidden = false;

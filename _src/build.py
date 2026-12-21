@@ -12,7 +12,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_src", "sections")
 SITE = "https://www.teachercoffyenglish.com"
-V = "20261222a"  # bump when style.css or script.js change (refreshes browser caches)
+V = "20261222b"  # bump when style.css or script.js change (refreshes browser caches)
 
 
 def part(name):
@@ -81,7 +81,9 @@ HEAD = """<!DOCTYPE html>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#1d4ed8">
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d4ed8'/><text x='50' y='67' font-size='48' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>TC</text></svg>">
+  <link rel="icon" href="/brand/logo-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -83,13 +83,12 @@ p { color: var(--muted); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 20px; }
 
 .logo { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--navy); }
-.logo-mark {
-  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px;
-  background: linear-gradient(135deg, var(--blue-600), var(--blue-dark));
-  color: #fff; font-family: var(--font-head); font-weight: 800; font-size: .95rem; letter-spacing: .02em;
-}
+.logo-icon { width: 46px; height: 46px; flex: none; display: block; }
 .logo-text { display: flex; flex-direction: column; font-family: var(--font-head); font-weight: 800; font-size: 1.12rem; line-height: 1.1; }
 .logo-text small { font-family: var(--font); font-weight: 500; font-size: .74rem; color: var(--muted); letter-spacing: .04em; margin-top: 2px; }
+.logo-coffy { color: var(--blue); }
+.logo-text .logo-motto { font-weight: 600; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: #475569; margin-top: 4px; }
+.logo-motto i { font-style: normal; color: #f5b82e; }
 
 .nav-links { display: flex; align-items: center; gap: 26px; }
 .nav-links a { color: var(--text); text-decoration: none; font-weight: 500; font-size: .95rem; position: relative; padding: 4px 0; }
@@ -303,6 +302,7 @@ h1 .highlight { z-index: 0; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; padding-bottom: 44px; }
 .logo-light { color: #fff; margin-bottom: 16px; }
 .logo-light .logo-text small { color: #9fb0d4; }
+.logo-light .logo-coffy { color: #60a5fa; }
 .site-footer p { color: #a9b7d6; max-width: 340px; font-size: .95rem; }
 .site-footer h4 { color: #fff; font-size: 1rem; margin-bottom: 16px; }
 .site-footer ul { display: grid; gap: 10px; }

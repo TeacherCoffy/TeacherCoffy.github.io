@@ -96,6 +96,10 @@
     cur_eur: "€ EUR – Euro",
     cur_gbp: "£ GBP – Livre sterling",
     cur_cad: "$ CAD – Dollar canadien",
+    vid_eyebrow: "Sur YouTube",
+    vid_title: "Mes dernières vidéos",
+    vid_sub: "Des leçons, astuces et expressions d'anglais gratuites pour pratiquer entre nos cours.",
+    vid_sub_btn: "Abonnez-vous à ma chaîne",
     follow_t: "Suivez-moi pour des astuces d'anglais gratuites",
     col_t: "La collection complète Parlons Anglais",
     col_d: "Les <strong>3 niveaux</strong> en un seul achat, du débutant à l'avancé (A1 à C1).",
@@ -297,6 +301,7 @@
       b.setAttribute("aria-pressed", on);
     });
     renderPrices();
+    if (window.__renderVideoDates) window.__renderVideoDates();
     try { localStorage.setItem("lang", lang); } catch (e) { /* ignore */ }
   }
 
@@ -308,6 +313,49 @@
   try { saved = localStorage.getItem("lang"); } catch (e) { /* ignore */ }
   const browserFr = (navigator.language || "").toLowerCase().startsWith("fr");
   setLang(saved || (browserFr ? "fr" : "en"));
+
+  // ---------- Latest YouTube videos (home page) ----------
+  const vSection = document.getElementById("videos");
+  if (vSection) {
+    const grid = document.getElementById("video-grid");
+    const modal = document.getElementById("video-modal");
+    const frame = document.getElementById("video-frame");
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    window.__renderVideoDates = () => {
+      grid.querySelectorAll("time[datetime]").forEach(t => {
+        try {
+          t.textContent = new Date(t.getAttribute("datetime")).toLocaleDateString(currentLang === "fr" ? "fr-FR" : "en-US", { day: "numeric", month: "long", year: "numeric" });
+        } catch (e) { /* keep */ }
+      });
+    };
+    fetch("/videos.json", { cache: "no-cache" })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        const list = (data && data.videos || []).filter(v => /^[\w-]{11}$/.test(v.id));
+        if (!list.length) return;
+        grid.innerHTML = list.map(v =>
+          '<a class="video-card" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener" data-id="' + v.id + '">' +
+            '<span class="video-thumb"><img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">' +
+            '<span class="video-play" aria-hidden="true"></span>' + (v.short ? '<span class="video-badge">Short</span>' : "") + '</span>' +
+            '<span class="video-info"><strong>' + esc(v.title) + '</strong><time datetime="' + esc(v.published || "") + '"></time></span>' +
+          "</a>").join("");
+        window.__renderVideoDates();
+        vSection.hidden = false;
+        vSection.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+        grid.querySelectorAll(".video-card").forEach(a => a.addEventListener("click", e => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+          modal.hidden = false;
+          document.body.style.overflow = "hidden";
+        }));
+      })
+      .catch(() => { /* no videos: section stays hidden */ });
+    const closeModal = () => { modal.hidden = true; frame.innerHTML = ""; document.body.style.overflow = ""; };
+    document.getElementById("video-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+  }
 
   // ---------- Mobile menu ----------
   const toggle = document.getElementById("menu-toggle");

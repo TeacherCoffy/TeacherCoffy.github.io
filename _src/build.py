@@ -12,7 +12,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_src", "sections")
 SITE = "https://www.teachercoffyenglish.com"
-V = "20261221b"  # bump when style.css or script.js change (refreshes browser caches)
+V = "20261221c"  # bump when style.css or script.js change (refreshes browser caches)
 
 
 def part(name):
@@ -183,7 +183,7 @@ def home():
     </section>
 
 """
-    return part("hero") + about + courses + steps + teaser + part("band")
+    return part("hero") + about + courses + steps + teaser + part("videos") + part("band")
 
 
 def about_page():

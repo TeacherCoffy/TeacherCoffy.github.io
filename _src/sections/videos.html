@@ -1,0 +1,25 @@
+    <!-- ============ LATEST YOUTUBE VIDEOS (filled from /videos.json) ============ -->
+    <section class="section section-tinted section-videos" id="videos" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="vid_eyebrow">On YouTube</p>
+          <h2 data-i18n="vid_title">My latest videos</h2>
+          <p data-i18n="vid_sub">Free English lessons, tips and expressions to practise between our classes.</p>
+        </div>
+        <div class="video-grid" id="video-grid"></div>
+        <div class="section-more reveal">
+          <a class="btn btn-youtube" href="https://www.youtube.com/@leonardkouassi283?sub_confirmation=1" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-youtube"/></svg>
+            <span data-i18n="vid_sub_btn">Subscribe to my channel</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="video-modal" id="video-modal" hidden>
+      <div class="video-modal-box" role="dialog" aria-modal="true" aria-label="Video">
+        <button type="button" class="video-close" id="video-close" aria-label="Close">×</button>
+        <div class="video-frame" id="video-frame"></div>
+      </div>
+    </div>
+

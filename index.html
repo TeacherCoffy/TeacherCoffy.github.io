@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css?v=20261221b">
+  <link rel="stylesheet" href="/style.css?v=20261221c">
   <!-- Helps Google understand who you are -->
   <script type="application/ld+json">
   {
@@ -261,6 +261,31 @@
       </div>
     </section>
 
+    <!-- ============ LATEST YOUTUBE VIDEOS (filled from /videos.json) ============ -->
+    <section class="section section-tinted section-videos" id="videos" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="vid_eyebrow">On YouTube</p>
+          <h2 data-i18n="vid_title">My latest videos</h2>
+          <p data-i18n="vid_sub">Free English lessons, tips and expressions to practise between our classes.</p>
+        </div>
+        <div class="video-grid" id="video-grid"></div>
+        <div class="section-more reveal">
+          <a class="btn btn-youtube" href="https://www.youtube.com/@leonardkouassi283?sub_confirmation=1" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-youtube"/></svg>
+            <span data-i18n="vid_sub_btn">Subscribe to my channel</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="video-modal" id="video-modal" hidden>
+      <div class="video-modal-box" role="dialog" aria-modal="true" aria-label="Video">
+        <button type="button" class="video-close" id="video-close" aria-label="Close">×</button>
+        <div class="video-frame" id="video-frame"></div>
+      </div>
+    </div>
+
     <section class="cta-band">
       <div class="container cta-inner reveal">
         <div>
@@ -345,6 +370,6 @@
     </defs>
   </svg>
 
-  <script src="/script.js?v=20261221b"></script>
+  <script src="/script.js?v=20261221c"></script>
 </body>
 </html>

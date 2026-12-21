@@ -341,6 +341,7 @@
             '<span class="video-play" aria-hidden="true"></span>' + (v.short ? '<span class="video-badge">Short</span>' : "") + '</span>' +
             '<span class="video-info"><strong>' + esc(v.title.replace(/\s*#\w+/g, "").trim() || v.title) + '</strong><time datetime="' + esc(v.published || "") + '"></time></span>' +
           "</a>").join("");
+        grid.dataset.count = list.length;
         window.__renderVideoDates();
         vSection.hidden = false;
         vSection.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));

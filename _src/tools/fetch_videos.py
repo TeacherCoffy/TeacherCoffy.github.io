@@ -9,6 +9,8 @@ from datetime import datetime, timezone
 
 HANDLE = "leonardkouassi283"
 MAX_VIDEOS = 6
+# Videos never shown on the website (older personal videos)
+EXCLUDE = {"TbC4px1Cd4I", "JFsSWXqmi78"}
 OUT = "videos.json"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
       "Accept-Language": "en-US,en;q=0.9", "Cookie": "CONSENT=YES+1; SOCS=CAI"}
@@ -43,7 +45,11 @@ def main():
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
     root = ET.fromstring(feed)
     videos = []
-    for e in root.findall("a:entry", ns)[:MAX_VIDEOS]:
+    for e in root.findall("a:entry", ns):
+        if len(videos) >= MAX_VIDEOS:
+            break
+        if e.findtext("yt:videoId", namespaces=ns) in EXCLUDE:
+            continue
         link = e.find("a:link", ns)
         videos.append({
             "id": e.findtext("yt:videoId", namespaces=ns),

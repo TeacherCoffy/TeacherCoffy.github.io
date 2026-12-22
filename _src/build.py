@@ -12,7 +12,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_src", "sections")
 SITE = "https://www.teachercoffyenglish.com"
-V = "20261222b"  # bump when style.css or script.js change (refreshes browser caches)
+V = "20261222c"  # bump when style.css or script.js change (refreshes browser caches)
 
 
 def part(name):

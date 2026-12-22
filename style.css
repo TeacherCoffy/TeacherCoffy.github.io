@@ -380,7 +380,9 @@ h1 .highlight { z-index: 0; }
 @media (max-width: 600px) {
   .container { width: min(1160px, 100% - 32px); }
   .section { padding: 72px 0; }
-  .logo-text small { display: none; }
+  .logo-text .logo-motto { font-size: .5rem; letter-spacing: .12em; margin-top: 3px; }
+  .logo-icon { width: 40px; height: 40px; }
+  .logo { gap: 9px; }
   .hero-actions .btn { width: 100%; }
   .hero-visual { max-width: 300px; }
   .hero-visual::before { inset: 16px -16px -16px 16px; }
@@ -607,3 +609,13 @@ h1 .highlight { z-index: 0; }
 .video-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 780px; margin-inline: auto; }
 @media (min-width: 1000px) { .video-grid[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
 @media (max-width: 600px) { .video-grid[data-count] { grid-template-columns: none; max-width: none; } }
+.logo-text { white-space: nowrap; }
+@media (max-width: 360px) {
+  .logo-text { font-size: .95rem; }
+  .logo-text .logo-motto { font-size: .44rem; letter-spacing: .08em; }
+  .logo-icon { width: 34px; height: 34px; }
+  .logo { gap: 7px; }
+  .nav { gap: 10px; }
+  .lang-switch button { padding: 6px 8px; }
+  .menu-toggle { width: 38px; }
+}
